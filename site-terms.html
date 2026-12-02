@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f4f0" />
+    <meta name="description" content="The terms of your domestic energy supply contract with Home Energy." />
+    <title>Terms &amp; Conditions · Home Energy</title>
+    <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/styles.css?v=131" />
+    <link rel="stylesheet" href="css/site.css?v=7" />
+    <script src="js/theme.js?v=10"></script>
+    <script src="js/site-boot.js?v=4"></script>
+  </head>
+  <body class="w-body" data-page="terms">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <section class="w-banner" data-site-banner aria-labelledby="w-banner-title">
+      <div class="w-wrap w-banner-inner">
+        <span class="w-banner-ico" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 18 18"><path d="M2.5 4.2A1.7 1.7 0 0 1 4.2 2.5h9.6a1.7 1.7 0 0 1 1.7 1.7v6.1a1.7 1.7 0 0 1-1.7 1.7H8l-3.6 3v-3h-.2a1.7 1.7 0 0 1-1.7-1.7z" /></svg>
+        </span>
+        <div class="w-banner-copy">
+          <h2 id="w-banner-title">Please use Live Chat to contact us</h2>
+          <p>To help us keep our phone lines available for customers who need them most, we encourage you to use our live chat service. Our friendly support team is ready to assist you with your queries. You can also submit meter readings, explore available tariffs, view your bills and manage your account quickly and conveniently through our website or mobile app.</p>
+        </div>
+        <button type="button" class="icon-btn w-banner-close" data-banner-close aria-label="Dismiss this message">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <header class="site-header glass-bar w-header" data-header>
+      <a class="wordmark" href="site.html" aria-label="Home Energy, home">Home Energy</a>
+
+      <nav class="w-nav" aria-label="Main">
+        <ul class="w-nav-list">
+          <li class="w-nav-group">
+            <button type="button" class="w-nav-btn" data-drop-toggle aria-expanded="false" aria-controls="w-drop-about">
+              About us
+              <svg class="icon" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg>
+            </button>
+            <ul class="w-drop" id="w-drop-about" hidden>
+              <li><a href="site-about.html">Our Story</a></li>
+              <li><a href="site-our-energy.html">Our Energy</a></li>
+            </ul>
+          </li>
+          <li><a class="w-nav-btn" href="#" data-demo="Business Energy">Business Energy</a></li>
+          <li class="w-nav-group">
+            <button type="button" class="w-nav-btn" data-drop-toggle aria-expanded="false" aria-controls="w-drop-help">
+              Help Centre
+              <svg class="icon" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg>
+            </button>
+            <ul class="w-drop" id="w-drop-help" hidden>
+              <li><a href="#" data-demo="FAQ">FAQ</a></li>
+              <li><a href="#" data-demo="Connect">Connect</a></li>
+              <li data-whd><a href="site-whd.html">Warm Home Discount</a></li>
+            </ul>
+          </li>
+          <li class="w-nav-group">
+            <button type="button" class="w-nav-btn" data-drop-toggle aria-expanded="false" aria-controls="w-drop-account">
+              Account
+              <svg class="icon" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg>
+            </button>
+            <ul class="w-drop" id="w-drop-account" hidden>
+              <li><a href="index.html">Submit a Meter Reading</a></li>
+              <li><a href="index.html">Make a Payment</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions w-actions">
+        <div class="proto-menu">
+          <button type="button" class="proto-toggle" data-proto-toggle aria-expanded="false" aria-controls="proto-panel">
+            Prototype
+            <svg class="icon" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg>
+          </button>
+          <section class="proto-panel" id="proto-panel" data-proto-panel hidden aria-label="Prototype settings">
+            <p class="proto-note">Warm Home Discount</p>
+            <div class="proto-choices" role="radiogroup" aria-label="Warm Home Discount">
+              <button type="button" role="radio" data-proto="whd" data-value="on" aria-checked="true">Switched on</button>
+              <button type="button" role="radio" data-proto="whd" data-value="off" aria-checked="false">Switched off</button>
+            </div>
+            <div class="proto-group">
+              <p class="proto-note">When a customer presses Quote me</p>
+              <div class="proto-choices" role="radiogroup" aria-label="When a customer presses Quote me">
+                <button type="button" role="radio" data-proto="quote" data-value="maint" aria-checked="true">Show the maintenance popup</button>
+                <button type="button" role="radio" data-proto="quote" data-value="none" aria-checked="false">Quote journey (not built yet)</button>
+              </div>
+            </div>
+            <div class="proto-group">
+              <p class="proto-note">Warm Home Discount application</p>
+              <div class="proto-choices" role="radiogroup" aria-label="Warm Home Discount application">
+                <button type="button" role="radio" data-proto="whdResult" data-value="ok" aria-checked="true">Application is received</button>
+                <button type="button" role="radio" data-proto="whdResult" data-value="fail" aria-checked="false">Something goes wrong</button>
+              </div>
+            </div>
+            <div class="proto-group">
+              <button type="button" class="link-btn" data-proto-reset="banner">Show the top banner again</button>
+              <button type="button" class="link-btn" data-proto-reset="cookies">Show the cookie banner again</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="segmented" role="radiogroup" aria-label="Appearance" data-theme-control>
+          <button type="button" role="radio" data-theme-value="light" aria-label="Light">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          </button>
+          <button type="button" role="radio" data-theme-value="dark" aria-label="Dark">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>
+          </button>
+        </div>
+
+        <a class="btn btn-primary btn-sm w-signin" href="index.html">Sign in</a>
+
+        <button type="button" class="menu-trigger" data-menu-open aria-haspopup="dialog" aria-controls="menu-sheet" aria-expanded="false">
+          <span class="w-menu-label">Menu</span>
+          <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="w-main">
+      <section class="w-wrap w-legal w-terms" aria-labelledby="w-terms-title">
+        <div class="w-page-head rise">
+          <h1 class="page-title w-title" id="w-terms-title"><span class="page-mark" aria-hidden="true"></span>Terms &amp; Conditions</h1>
+          <p class="w-lead">These are the terms of your domestic energy supply contract with Home Energy. Please read them carefully, they explain how your supply works, how we charge you, and your rights.</p>
+          <div class="w-terms-meta">
+            <p class="w-version">Version 4.0 • Last updated 15 September 2026</p>
+            <button type="button" class="btn btn-secondary btn-sm" data-demo="The Terms and Conditions PDF">
+              <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9M5.5 8 9 11.5 12.5 8M3 15.5h12" /></svg>
+              Download Terms and Conditions (PDF)
+            </button>
+          </div>
+        </div>
+
+        <div class="w-terms-layout">
+          <nav class="card w-toc" aria-labelledby="w-toc-title">
+            <h2 class="sr-only" id="w-toc-title">Contents</h2>
+            <ol>
+<li><a href="#t-1">1. Definitions</a></li>
+<li><a href="#t-2">2. General</a></li>
+<li><a href="#t-3">3. Licence</a></li>
+<li><a href="#t-4">4. Your Contract with Home Energy</a></li>
+<li><a href="#t-5">5. Joining Home Energy</a></li>
+<li><a href="#t-6">6. Your Account</a></li>
+<li><a href="#t-7">7. Credit Checks and Sharing Your Information</a></li>
+<li><a href="#t-8">8. Tariffs, Prices and Charges</a></li>
+<li><a href="#t-9">9. Tariff Specific Terms &amp; Conditions</a></li>
+<li><a href="#t-10">10. Billing</a></li>
+<li><a href="#t-11">11. Your Meter and Access to Your Property</a></li>
+<li><a href="#t-12">12. Payment Methods</a></li>
+<li><a href="#t-13">13. Refunds</a></li>
+<li><a href="#t-14">14. Having Trouble Paying</a></li>
+<li><a href="#t-15">15. Debt Management</a></li>
+<li><a href="#t-16">16. Moving Home</a></li>
+<li><a href="#t-17">17. Complaints</a></li>
+<li><a href="#t-18">18. Disconnecting Your Supply</a></li>
+<li><a href="#t-19">19. Our Liability</a></li>
+<li><a href="#t-20">20. Using Personal Information</a></li>
+<li><a href="#t-21">21. Digital and Personal Security</a></li>
+<li><a href="#t-22">22. Emergencies and Safety</a></li>
+<li><a href="#t-23">23. National Terms of Connection (NTC)</a></li>
+            </ol>
+          </nav>
+          <div class="card w-prose w-terms-body">
+<section class="w-terms-section" id="t-1" aria-labelledby="t-1-title">
+<h2 id="t-1-title">1. Definitions</h2>
+<div class="w-table-wrap" tabindex="0" role="region" aria-label="Definitions"><table class="w-table"><thead><tr>
+<th scope="col">Term</th><th scope="col">Definition</th></tr></thead><tbody>
+<tr><th scope="row">Charges</th><td>Means, as between the supplier and a Customer, charges made by the supplier in respect of the supply of electricity and gas to that Customer’s premises, including (but not limited to) any Unit Rate (or, where applicable, Unit Rates), a Standing Charge (or, where applicable, Standing Charges) and any charges made for the provision of an Electricity Meter</td></tr>
+<tr><th scope="row">Contract Start Date</th><td>The date on which the Contract between you and us starts</td></tr>
+<tr><th scope="row">Contract</th><td>The agreement/contract in relation to the supply of energy by us to your property</td></tr>
+<tr><th scope="row">Cooling Off Period</th><td>The period of time following sign up to us when you may choose to cancel your contract</td></tr>
+<tr><th scope="row">Credit Meter</th><td>A meter that does not have to be topped up in advance in order for the supply to be made, and includes a smart meter in credit mode</td></tr>
+<tr><th scope="row">Deemed Contract</th><td>A deemed contract is in place when you move into a property supplied by us, without agreeing a contract with us. A deemed contract could also be in place if one of the occupants leaves the property and you become responsible for the contract. A deemed contract may also exist where an existing contract comes to an end, but the customer continues to consume energy</td></tr>
+<tr><th scope="row">Fixed Tariff</th><td>An energy Tariff which has a price for the use of energy, but the prices are fixed for the terms of the contract, i.e., will not increase or decrease. The fixed element refers only to the Unit Rate(s) and Standing Charge(s), not Direct Debit amounts</td></tr>
+<tr><th scope="row">Home Energy</th><td>The trading name of Home Energy Trading Ltd, a licensed supplier of Electricity and Gas in Great Britain</td></tr>
+<tr><th scope="row">Kilowatt Hours</th><td>A kilowatt hour (kWh) is a measure of how much energy you're using</td></tr>
+<tr><th scope="row">Meter</th><td>The equipment for measuring the amount of gas and electricity you use, and providing information about it</td></tr>
+<tr><th scope="row">Ofgem</th><td>The Office of Gas and Electricity Markets (Ofgem), is the government regulator for the electricity and downstream natural gas markets in Great Britain</td></tr>
+<tr><th scope="row">Online Account Management</th><td>Refers to management of your energy supply contract with us using the online/digital tools made available by us</td></tr>
+<tr><th scope="row">Ofgem Typical Domestic Consumption Values (TDCV)</th><td>The annual gas and electricity consumption figures for typical households in the UK, as published by Ofgem from time to time and used in publications relating to the default tariff (price cap) level. We do not specify the current figures in these Terms and Conditions, as Ofgem revises them periodically; the values that currently apply are set out in our FAQs and are published by Ofgem</td></tr>
+<tr><th scope="row">Property</th><td>Refers to the property at which the supply will be made or may refer to a different property where relevant</td></tr>
+<tr><th scope="row">Smart Meter</th><td>A smart meter is a meter that records your consumption of energy and sends it to us without the need for you, us or one of our agents visiting your property</td></tr>
+<tr><th scope="row">Standard Supply Licence Conditions</th><td>Licence conditions that apply to electricity and gas suppliers. They place rules on how suppliers can operate within their licence</td></tr>
+<tr><th scope="row">Standing Charge</th><td>Means a monetary amount that is chargeable to a Customer on a daily basis and which is chargeable in addition to charges arising on the basis of a Unit Rate</td></tr>
+<tr><th scope="row">Supply (or similar expressions)</th><td>Means the sale by us to you of gas and/or electricity via a gas transportation network or an electricity distribution network</td></tr>
+<tr><th scope="row">Tariff Specific Terms and Conditions</th><td>Terms and conditions which you agree to sign up to which relate specifically to the Tariff itself</td></tr>
+<tr><th scope="row">Tariff</th><td>Means the Charges for the Supply of Electricity and Gas combined with all other terms and conditions that apply, or are in any way linked, to a particular type of Domestic Supply Contract or particular type of Deemed Contract</td></tr>
+<tr><th scope="row">Traditional Meter</th><td>A meter that records your consumption of energy, but requires you to provide the meter read to us, or for us or one of our agents to attend your property</td></tr>
+<tr><th scope="row">Unit Rate</th><td>Means the monetary amount that is chargeable in respect of each unit of electricity and/or gas consumed</td></tr>
+<tr><th scope="row">Variable Tariff</th><td>An energy Tariff which has a price for the use of energy, but the prices can move up or down to reflect changes in the wholesale market and/or other costs we face</td></tr>
+<tr><th scope="row">We, us and our</th><td>Refers to Home Energy, trading name of Home Energy Trading Ltd.</td></tr>
+<tr><th scope="row">Working day</th><td>Means any day other than a Saturday, a Sunday or a bank holiday in England</td></tr>
+<tr><th scope="row">you, your and Customer</th><td>Refers to the person who either signed up to take a supply from us; is taking a supply from us; is the owner/occupier of the property at which a supply is being taken from us; is the secondary account holder who has agreed to being added to the primary customer’s account</td></tr>
+</tbody></table></div>
+</section>
+<section class="w-terms-section" id="t-2" aria-labelledby="t-2-title">
+<h2 id="t-2-title">2. General</h2>
+<div class="w-clause"><span class="w-clause-num">2.1</span><div class="w-clause-body">
+<p>These Terms and Conditions govern the supply of Energy by Home Energy Trading Ltd to you as a Customer at the Premises. The definitions and explanations at the start of these Terms and Conditions apply.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">2.2</span><div class="w-clause-body">
+<p>If we are unable to continue supplying our customers, Ofgem may give a "Last Resort Supply Direction". This means that you could be transferred to another supplier. Equally you may be transferred to us in a similar way.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">2.3</span><div class="w-clause-body">
+<p>If we need to give you a notice in connection with this contract, we may use the postal address and/or email address you have given us most recently. If we post a notice to you, it will be assumed to have been delivered two working days after it was posted. If we deliver a notice to you by hand or by email, it will be assumed to have been delivered immediately when it was delivered or sent to the most recent address we have for you (as applicable).</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">2.4</span><div class="w-clause-body">
+<p>Nothing in this contract affects our legal rights or powers. Nothing in this contract affects any of your statutory rights that can’t be excluded by law.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">2.5</span><div class="w-clause-body">
+<p>If any part of this contract is void or unenforceable, the rest of the contract will be unaffected.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">2.6</span><div class="w-clause-body">
+<p>This contract is governed by the laws of England, Scotland and Wales only. If there is any dispute between us, it will be dealt with by the courts of England, Scotland and Wales only.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">2.7</span><div class="w-clause-body">
+<p>You must gain written permission from us before using any of our brand features including but not limited to our logos, brand colours, fonts and supergraphics.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">2.8</span><div class="w-clause-body">
+<p>Where appropriate, we will reasonably comply with the terms of Condition 21BA of the Standard Supply Licence Conditions.</p>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-3" aria-labelledby="t-3-title">
+<h2 id="t-3-title">3. Licence</h2>
+<div class="w-clause"><span class="w-clause-num">3.1</span><div class="w-clause-body">
+<p>Home Energy Trading Ltd (10364306) is the licence holder, trading as Home Energy.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">3.2</span><div class="w-clause-body">
+<p>These Terms and Conditions and our Tariff specific terms and conditions shall form the Contract between you and Home Energy Trading Ltd.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">3.3</span><div class="w-clause-body">
+<p>Please read these Terms and Conditions carefully so that you fully understand your commitments and our responsibilities. By signing up for Home Energy to supply your property, you accept the Terms &amp; Conditions detailed below.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">3.4</span><div class="w-clause-body">
+<p>We can transfer any or all of our rights or obligations under this contract (including the right to recover the Charges) or obligations under the Contract without your consent.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">3.5</span><div class="w-clause-body">
+<p>You must not transfer your rights or obligations under this contract to anyone without our permission.</p>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-4" aria-labelledby="t-4-title">
+<h2 id="t-4-title">4. Your Contract with Home Energy</h2>
+<div class="w-clause"><span class="w-clause-num">4.1</span><div class="w-clause-body">
+<p>Your Contract with us starts when you accept the Terms and Conditions and complete our Application process, or in relation to a Deemed Contract on the date when you start to take supply from us (e.g. the date you move into a property that is on supply with us)</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">4.2</span><div class="w-clause-body">
+<p>If you request Home Energy to commence the switch on your behalf, your contract with us starts when you make this request whether on web chat, email, phone or otherwise.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">4.3</span><div class="w-clause-body">
+<p>You may also be subject to these terms and conditions if tenants move out of your property (if you are the homeowner, landlord or agent) or if you become responsible for the property.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">4.4</span><div class="w-clause-body">
+<p>As a customer it is your responsibility to ensure that:</p>
+<ul>
+<li>You either own or live in the property</li>
+<li>You are allowed to sign up to this contract for the property.</li>
+<li>The property is connected to mains gas or electricity, or both (whichever applies to you)</li>
+<li>You are signing up the correct address and meter point(s). In the event that incorrect details are provided, we will not be held liable for any issues resulting from this whether it be incorrect supply takeover, erroneous transfer Charges and process or otherwise.</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">4.5</span><div class="w-clause-body">
+<p>As a customer, you agree to:</p>
+<ul>
+<li>Only use the supply for domestic purposes and your property's consumption does not exceed the domestic licence limits as specified by Ofgem. If you do sign up and your usage exceeds such limits, we reserve the right to put you on a different Tariff or vary your terms and conditions.</li>
+<li>Supply us with monthly meter readings including opening and closing reads, on the correct dates, otherwise your account with us will start/end/continue on estimated reads which may mean you are not billed as expected.</li>
+<li>Receive regular Statements of Account via your online Portal only.</li>
+<li>Keep us updated with your contact details (including email address and contact phone number), as we will use these details to contact you with information about your account, and to send promotional information.</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">4.6</span><div class="w-clause-body">
+<p>If you ask us to, we can authorise another person to discuss and manage your account on your behalf. We will always need your authorisation to do this. Authorising someone in this way does not make them responsible for your account or liable for any charges - you remain the sole account holder and the only party liable under this contract. We do not add additional account holders or accept more than one financially liable party on a domestic account. This is the case regardless of who pays for the supply: if payments are made from another person's bank account or by someone else on your behalf, that does not make them the account holder or a liable party, and you remain solely responsible for all charges under this contract.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">4.7</span><div class="w-clause-body">
+<p>We reserve the right not to continue to communicate with you if you are being abusive or aggressive towards staff. This might mean, for example, having to terminate a call early or requiring you to communicate in writing only.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">4.8</span><div class="w-clause-body">
+<p>We can change the terms of your Contract at any time, which may include situations where it is necessary for us to comply with any laws, or other rules that we are obliged to follow.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">4.9</span><div class="w-clause-body">
+<p>We will inform you of any changes and the latest copy of our Terms and Conditions will be available on our website.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">4.10</span><div class="w-clause-body">
+<p>If we propose to make changes to your Contract that are not to your advantage (including increasing Charges) we will give you reasonable notice of the changes. If you do not agree with the changes, you can switch to another supplier without penalty. This does not apply if we change your payment method in accordance with your Contract.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">4.11</span><div class="w-clause-body">
+<p>You may be on a Deemed Contract with us, which means that you are on a contract that you have not actively agreed with us but exists between you and us automatically because you are taking a supply. Examples of when this might occur are:</p>
+<ul>
+<li>You move into a property already supplied by us until you agree a formal Contract with us or switch to a new supplier.</li>
+<li>You remain in the property after a previous occupant has left the property.</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">4.12</span><div class="w-clause-body">
+<p>You can leave us at any time by initiating a switch to another supplier, the time taken to switch to a new supplier can vary based on their Terms and Conditions.</p>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-5" aria-labelledby="t-5-title">
+<h2 id="t-5-title">5. Joining Home Energy</h2>
+<div class="w-clause"><span class="w-clause-num">5.1</span><div class="w-clause-body">
+<p>You agree to provide an estimation of your annual consumption at sign-up which, to the best of your knowledge, reflects how much you will typically consume in any given year.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">5.2</span><div class="w-clause-body">
+<p>You agree that we are allowed to tell your existing supplier to end your contract with them and to switch the supply to us.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">5.3</span><div class="w-clause-body">
+<p>We aim to begin supplying your energy from the date provided to you when you sign up with Home Energy.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">5.4</span><div class="w-clause-body">
+<p>Your switch to Home Energy could take longer than this period of time if:</p>
+<ul>
+<li>You have not provided all the information we need to start the supply.</li>
+<li>Your existing supplier blocks the switch.</li>
+<li>Your meter is not suitable for the Tariff we are to provide.</li>
+<li>Any other situation arises which is outside of our control</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">5.5</span><div class="w-clause-body">
+<p>We may also at our discretion change the start date for the supply if we don't have all the information we need to complete your switch.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">5.6</span><div class="w-clause-body">
+<p>You can cancel your switch to Home Energy by contacting us using telephone or webchat 3 working days prior to your switch date :</p>
+<ul>
+<li>If you are within your 14-day Cooling Off Period, you may cancel your contract without incurring exit fees. You will be able to leave for another supplier. You will be liable to pay any Charges for any supply you have taken with us. If you remain with Home Energy you will be placed onto a Deemed tariff and must continue to make payments. If you intend to leave for another supplier your switch may be blocked if your account is in arrears. You will need to make payment in order for your account to be released.</li>
+<li>If you are outside of your 14-day Cooling Off Period, you must abide by the terms of your contract. You will be liable to pay any Charges for any supply you have taken with us. If you switch supplier, your particular Tariff may incur exit fees for early termination and your switch may be blocked if your account is in arrears. You will need to make payment in order for your account to be released.</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">5.7</span><div class="w-clause-body">
+<p>We reserve the right to cancel your switch without notice if we have reason to suspect the integrity of any information you have provided.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">5.8</span><div class="w-clause-body">
+<p>We reserve the right to amend your Direct Debit after sign up if the information received from the industry in relation to your estimated annual consumption (EAC for electric and AQ for gas) differs from the information you have provided at sign up.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">5.9</span><div class="w-clause-body">
+<p>We aren't responsible for any debt or other outstanding Charges you may have to pay your previous supplier, unless we have expressly agreed to take on those amounts from your previous supplier (in which case you will be liable to us for those amounts)</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">5.10</span><div class="w-clause-body">
+<p>You are required to, and agree to, provide opening meter readings, closing meter readings and regular monthly meter readings on the correct dates and it is not our responsibility to remind you of this.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">5.11</span><div class="w-clause-body">
+<p>If you do not provide an opening meter read within the specified timescales, you agree that an estimated read, provided through industry processes, will be used as your opening meter read with us, and your closing meter read with your old supplier.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">5.12</span><div class="w-clause-body">
+<p>We cannot accept liability where the above occurs, as it is your responsibility to ensure you provide this information on the correct date.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">5.13</span><div class="w-clause-body">
+<p>You will need to cancel any payment arrangement you have with your current supplier. We cannot do this and we cannot discuss or negotiate any aspect of your account with them on your behalf, due to</p>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-6" aria-labelledby="t-6-title">
+<h2 id="t-6-title">6. Your Account</h2>
+<div class="w-clause"><span class="w-clause-num">6.1</span><div class="w-clause-body">
+<p>For the purposes of the Online Rules below, your account refers to your customer portal on our website.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">6.2</span><div class="w-clause-body">
+<p>As we are a digital supplier, all customers must use Online Account Management and therefore you agree to the following terms:</p>
+<ul>
+<li>You will provide a valid and current email address for receiving communications.</li>
+<li>You will receive all communications from us electronically, including bills, price changes and other information about your account, or notices we need to send you under this contract or our supply license.</li>
+<li>You will provide all meter readings using your account only.</li>
+<li>You will manage your Direct Debit using email/web chat only.</li>
+<li>You will receive bills from us through your account, we do not provide a paper billing service.</li>
+<li>You will update or change your personal details using email/web chat only.</li>
+<li>You will use your account, email or web chat only to find out information about your account (including Tariff and rate information, statements, Charges and usage)</li>
+<li>You will manage all aspects of your account by either your account, email or web chat, not via post or the phone which should be used as a last resort or in the case of making one off payments.</li>
+</ul>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-7" aria-labelledby="t-7-title">
+<h2 id="t-7-title">7. Credit Checks and Sharing Your Information</h2>
+<div class="w-clause"><span class="w-clause-num">7.1</span><div class="w-clause-body">
+<p>Before we enter into the contract with you, and during your contract with us, we look at any information we have, and we may share your personal information with credit reference agencies and/or fraud prevention agencies.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">7.2</span><div class="w-clause-body">
+<p>We may carry out a credit check on you as the account holder. We will not credit-check anyone you authorise only to discuss or manage your account on your behalf, as they are not liable for any Charges under your Contract.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">7.3</span><div class="w-clause-body">
+<p>Information supplied to us may be used to:</p>
+<ul>
+<li>Verify your identity and banking details</li>
+<li>Make decisions on credit and credit-related services that we may provide to you, including in relation to payment</li>
+<li>Use scoring methods to assess your application and help us choose what plan and payment method is right for you</li>
+<li>Prevent crime, fraud, and money laundering</li>
+<li>Check the operation of your credit-related accounts</li>
+<li>Manage your credit or credit-related account or other facilities by the credit reference agency</li>
+<li>Carry out credit reporting in relation to you as the account holder</li>
+<li>Trace your whereabouts and recover debts that you owe.</li>
+<li>Undertake statistical analysis and testing, which could include personal details and your energy use. This could be used to create personal profiles.</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">7.4</span><div class="w-clause-body">
+<p>This request will stay on your credit checking history (a footprint), whether you join us or not. It may also affect your credit rating.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">7.5</span><div class="w-clause-body">
+<p>Based on your credit check, we may ask you for a security deposit.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">7.6</span><div class="w-clause-body">
+<p>We will routinely share information about your payment record with credit reference agencies.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">7.7</span><div class="w-clause-body">
+<p>If you fail to pay us any money you owe this information may be passed to credit reference agencies and/or fraud prevention agencies. The credit reference agencies keep records for six years after:</p>
+<ul>
+<li>Your account has been closed</li>
+<li>You pay the debt</li>
+<li>Someone takes action against you to recover the debt</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">7.8</span><div class="w-clause-body">
+<p>You can contact the credit reference agencies currently operating in the UK – their current details are below. The information they hold may not be the same so it is worth contacting them all. They will charge you a small statutory fee</p>
+<ul>
+<li>CallCredit, Consumer Services Team, PO Box 491, Leeds, LS3 1WZ or call 0870 0601414.</li>
+<li>Equifax PLC, Credit File Advice Centre, PO Box 3001, Bradford, BD1 5US or call 0870 010 0583 or log on to https://www.equifax.co.uk</li>
+<li>Experian, Consumer Help Service, PO Box 8000, Nottingham NG80 7WF or call 0844 4818000 or log on to http://www.experian.co.uk</li>
+</ul>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-8" aria-labelledby="t-8-title">
+<h2 id="t-8-title">8. Tariffs, Prices and Charges</h2>
+<div class="w-clause"><span class="w-clause-num">8.1</span><div class="w-clause-body">
+<p>Any Tariffs we offer will always be subject to availability and their inclusion in these Terms and Conditions does not necessarily indicate their disposal since we also provide information on former Tariffs which some customers may still be on. Please always check current Tariffs on offer at any given time by asking us directly. All our Tariffs include VAT at the applicable rate.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.2</span><div class="w-clause-body">
+<p>Our prices for supplying Energy will be sent to you via email where you have agreed a formal Contract with us if we have a valid email address for you. Our prices are also available on our website.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.3</span><div class="w-clause-body">
+<p>You will be required to provide your EAC/AQ initially upon sign up and this will be verified once we receive the relevant information from your previous supplier. Please note that your EAC/AQ is a changing figure dependent on your usage and this may result in it being amended at any point based on the most up to date consumption information available. Your EAC/AQ will be totalled if you have more than one MPAN/MPRN.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.4</span><div class="w-clause-body">
+<p>Our Charges are based on the Energy consumed at the Supply Address as recorded by the Metering Equipment and calculated, based on a meter supplied by you, or taken by us, or our agents. If no meter reading is supplied, we will use an estimate reading.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.5</span><div class="w-clause-body">
+<p>We'll calculate the Charges for your supply using:</p>
+<ul>
+<li>The gas or electricity you have consumed in kilowatt hours.</li>
+<li>Your Unit Rate for gas and electricity, as applicable.</li>
+<li>Your daily standing Charges for gas and electricity, as applicable.</li>
+<li>Any up-to-date meter readings you have supplied or, if you have not provided an up-to-date meter read, estimated meter readings (using industry standard methods)</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.6</span><div class="w-clause-body">
+<p>The Charges to you start from the Supply Start Date</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.7</span><div class="w-clause-body">
+<p>Your first payment will be taken 10 working days after sign-up and subsequently monthly in advance. Unless otherwise agreed with us, you must pay the amount shown as outstanding on your bill in accordance with our standard payment method of Direct Debit.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.8</span><div class="w-clause-body">
+<p>We will not try to recover Charges for your Energy that are older than 12 months unless we have already tried to recover these Charges, or you have behaved obstructively or unreasonably, in accordance with clause 9.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.9</span><div class="w-clause-body">
+<p>We cannot support customers on business or prepayment meters. Please be aware that there will also be volume limits that will affect whether we can supply you and it is your responsibility to adhere to these upon sign up.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.10</span><div class="w-clause-body">
+<p>Tariffs may have sub-variations whether that be through the addition of a particular month/year or some other form of suffix. For the avoidance of doubt, terms and conditions relating to the original parent Tariff shall apply the same to any such variations.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.11</span><div class="w-clause-body">
+<p>Variable Tariff Charges can be increased or decreased at any time. Where this is the case, and the changes are not to your advantage, we will give you reasonable notice of the changes. If you do not agree with the changes, you can switch to another supplier without penalty.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.12</span><div class="w-clause-body">
+<p>Fixed Tariffs Charges will be Unit Rates set at rates that applied on sign-up. Unit rates and standing Charges only are fixed. Payment amounts are consumption dependent and therefore will still vary as normal. Unit rates and standing Charges will be fixed for the term of the Tariff - either live date or successful transfer (where changing Tariffs internally), after which you will revert onto the relevant standard variable Tariff. We reserve the right to review and amend consumption dependent elements where necessary.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.13</span><div class="w-clause-body">
+<p>If you are on a Fixed Tariff, you will be given at least 42 days notice of the expiry of your tariff and provided with your renewal tariff options. You can also leave without penalty once you are within 49 days of your tariff end date.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.14</span><div class="w-clause-body">
+<p>Availability of Tariffs or offers will be at our absolute discretion and we reserve the right to withdraw or limit its availability at any time. Availability must be confirmed directly with us only, advertisement or recommendation by any third party cannot be taken as certain.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.15</span><div class="w-clause-body">
+<p>Unless otherwise agreed with us, monthly Direct Debit payment in advance and online account management are standard requirements, subject to the terms and conditions of your tariff. Your Direct Debit amount will usually be based on how much energy we think you will use in a year, split equally over 12 months. However, you may have signed up to split Direct Debit method in which monthly payments will be weighted according to the level of consumption at different points in the year, for example due to seasonal changes.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.16</span><div class="w-clause-body">
+<p>We reserve the right to increase your Direct Debit to cover an increase in usage or to recover an outstanding balance. If you sign up during the winter months (October to March) we reserve the right to set your DD higher to cover increased winter usage.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.17</span><div class="w-clause-body">
+<p>If you are in breach of any of the Tariff Specific Terms and Conditions, at any time, we reserve the right to move you onto another Tariff of our choice or change your payment terms.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.18</span><div class="w-clause-body">
+<p>We can also charge you for any goods/services that do not fall within our Tariff where reasonable. We will provide you with the value to be charged before taking any steps to confirm additional goods or services. These Charges may apply (but not limited to) where:</p>
+<ul>
+<li>We, or one of our agents, attend your property to stop, disconnect or reconnect your supply if we are requested to do so by you.</li>
+<li>Inspecting, testing, replacing or otherwise working on your meter (including moving your meter) if you ask us to but there is no fault with your meter.</li>
+<li>Charges we are required to pass on to our customers by law or regulation or a regulatory authority (such as Ofgem)</li>
+<li>Any reasonable costs we incur (including administration costs) because you failed to meet the terms and conditions of this contract.</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.19</span><div class="w-clause-body">
+<p>VAT for additional good or services will be charged at the applicable rate.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">8.20</span><div class="w-clause-body">
+<p>Any goods/services under contracts with other companies will at all times remain a separate obligation and any disputes must be directed towards the correct contractual party only.</p>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-9" aria-labelledby="t-9-title">
+<h2 id="t-9-title">9. Tariff Specific Terms &amp; Conditions</h2>
+<div class="w-clause"><span class="w-clause-num">9.1</span><div class="w-clause-body">
+<p>Fair Variable Dual (Variable) / Home Dual SVT (Variable) / Home Dual E7 SVT(Variable)</p>
+<p>9.1.1 This Tariff is made up of a Unit Rate and a daily Standing Charge for each fuel.</p>
+<p>9.1.2 This Tariff is only available for dual fuel customers, i.e. where both electricity and gas are supplied by us. This Tariff cannot support gas only or electricity only customers.</p>
+<p>9.1.3 To be on this Tariff you agree to pay by Direct Debit only – no other payment methods are accepted.</p>
+<p>9.1.4 To be on this Tariff you agree to access your account via your online portal only.</p>
+<p>9.1.5 The tariff unit rates are in the Welcome Pack you received when you signed up to this tariff. The rates may change as set out below; rates on our variable tariffs will never exceed the cap set by Ofgem.</p>
+<p>9.1.6 Charges can be increased or decreased at any time. Where this is the case, and the changes are not to your advantage, we will give you reasonable notice of the changes. If you do not agree with the changes, you can switch to another supplier without penalty.</p>
+<p>9.1.7 We reserve the right to move you onto an alternative Tariff if you do not adhere to the Terms specific to this Tariff, e.g. if you cancel your Direct Debit or if you switch one of your supplies away from us.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">9.2</span><div class="w-clause-body">
+<p>Fair Variable Elec (Variable) / Home Elec SVT (Variable) / Home Elec E7 SVT (Variable)</p>
+<p>9.2.1 This Tariff is made up of a Unit Rate and a daily Standing Charge.</p>
+<p>9.2.2 This Tariff is only available for electricity only customers. No gas only or dual fuel customers can sign-up to this Tariff.</p>
+<p>9.2.3 To be on this Tariff you agree to pay by Direct Debit only – no other payment methods are accepted.</p>
+<p>9.2.4 To be on this Tariff you agree to access your account via your online portal only.</p>
+<p>9.2.5 Charges can be increased or decreased at any time. Where this is the case, and the changes are not to your advantage, we will give you reasonable notice of the changes. If you do not agree with the changes, you can switch to another supplier without penalty.</p>
+<p>9.2.6 We reserve the right to move you onto an alternative Tariff if you do not adhere to the Terms specific to this Tariff, e.g. if you cancel your Direct Debit or if you switch a gas supply to us.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">9.3</span><div class="w-clause-body">
+<p>Fair Variable Elec (Variable) / Home Elec SVT (Variable) / Home Elec E7 SVT (Variable)</p>
+<p>9.3.1 This Tariff is made up of a Unit Rate and a daily Standing Charge.</p>
+<p>9.3.2 This Tariff is only available for electricity only customers. No gas only or dual fuel customers can sign-up to this Tariff.</p>
+<p>9.3.3 To be on this Tariff you agree to pay by Direct Debit only – no other payment methods are accepted.</p>
+<p>9.3.4 To be on this Tariff you agree to access your account via your online portal only.</p>
+<p>9.3.5 Charges can be increased or decreased at any time. Where this is the case, and the changes are not to your advantage, we will give you reasonable notice of the changes. If you do not agree with the changes, you can switch to another supplier without penalty.</p>
+<p>9.3.6 We reserve the right to move you onto an alternative Tariff if you do not adhere to the Terms specific to this Tariff, e.g. if you cancel your Direct Debit or if you switch a gas supply to us.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">9.4</span><div class="w-clause-body">
+<p>Fair Variable Gas (Variable) / Home Gas SVT (Variable)</p>
+<p>9.4.1 This Tariff is made up of a Unit Rate and a daily Standing Charge.</p>
+<p>9.4.2 This Tariff is only available for gas only customers. No electric only or dual fuel customers can sign-up to this Tariff.</p>
+<p>9.4.3 To be on this Tariff you agree to pay by Direct Debit only – no other payment methods are accepted.</p>
+<p>9.4.4 To be on this Tariff you agree to access your account via your online portal only.</p>
+<p>9.4.5 This Tariff is a single rate Tariff only.</p>
+<p>9.4.6 Charges can be increased or decreased at any time. Where this is the case, and the changes are not to your advantage, we will give you reasonable notice of the changes. If you do not agree with the changes, you can switch to another supplier without penalty.</p>
+<p>9.4.7 We reserve the right to move you onto an alternative Tariff if you do not adhere to the Terms specific to this Tariff, e.g. if you cancel your Direct Debit or if you switch a gas supply to us.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">9.5</span><div class="w-clause-body">
+<p>Fair and Fixed Dual (Fixed – 12 Months or 18 Months or 24 months) / Home Dual Fixed (Fixed – 12 Months or 18 Months or 24 months) / Home Dual E7 Fixed (Fixed – 12 Months or 18 Months or 24 months)</p>
+<p>9.5.1 This Tariff is made up of a Unit Rate and a daily Standing Charge for each fuel.</p>
+<p>9.5.2 This Tariff is only available for dual fuel customers, i.e. where both electricity and gas are supplied by us. This Tariff cannot support gas only or electricity only customers.</p>
+<p>9.5.3 To be on this Tariff you agree to pay by Direct Debit only – no other payment methods are accepted.</p>
+<p>9.5.4 To be on this Tariff you agree to access your account via your online portal only.</p>
+<p>9.5.5 Unit Rates and Standing Charges are fixed for the term of the Tariff. Payments are consumption based and can still vary.</p>
+<p>9.5.6 You cannot change your fixed period term once you have agreed to either 12 months, 18 months or 24 months at sign up.</p>
+<p>9.5.7 We reserve the right to move you onto an alternative Tariff if you do not adhere to the Terms specific to this Tariff, e.g. if you cancel your Direct Debit or if you switch one of your supplies away from us.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">9.6</span><div class="w-clause-body">
+<p>Fair and Fixed (Fixed – 12 Months or 18 Months or 24 months) / Home Elec Fixed (Fixed – 12 Months or 18 Months or 24 months) / Home Elec E7 Fixed (Fixed – 12 Months or 18 Months or 24 months)</p>
+<p>9.6.1 This Tariff is made up of a Unit Rate and a daily Standing Charge for each fuel.</p>
+<p>9.6.2 This Tariff is only available for electricity only customers. No gas only or dual fuel customers can sign-up to this Tariff.</p>
+<p>9.6.3 To be on this Tariff you agree to pay by Direct Debit only – no other payment methods are accepted.</p>
+<p>9.6.4 To be on this Tariff you agree to access your account via your online portal only.</p>
+<p>9.6.5 Unit Rates and Standing Charges are fixed for the term of the Tariff. Payments are consumption based and can still vary.</p>
+<p>9.6.6 You cannot change your fixed period term once you have agreed to either 12 months, 18 months or 24 months at sign up.</p>
+<p>9.6.7 We reserve the right to move you onto an alternative Tariff if you do not adhere to the Terms specific to this Tariff, e.g. if you cancel your Direct Debit or if you switch one of your supplies away from us.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">9.7</span><div class="w-clause-body">
+<p>Home Gas Fixed (Fixed – 12 Months or 18 Months or 24 months)</p>
+<p>9.7.1 This Tariff is made up of a Unit Rate and a daily Standing Charge for each fuel.</p>
+<p>9.7.2 This Tariff is only available for gas only customers. No electricity only or dual fuel customers can sign-up to this Tariff.</p>
+<p>9.7.3 To be on this Tariff you agree to pay by Direct Debit only – no other payment methods are accepted.</p>
+<p>9.7.4 To be on this Tariff you agree to access your account via your online portal only.</p>
+<p>9.7.5 Unit Rates and Standing Charges are fixed for the term of the Tariff. Payments are consumption based and can still vary.</p>
+<p>9.7.6 You cannot change your fixed period term once you have agreed to either 12 months, 18 months or 24 months at sign up.</p>
+<p>9.7.7 We reserve the right to move you onto an alternative Tariff if you do not adhere to the Terms specific to this Tariff, e.g. if you cancel your Direct Debit or if you switch one of your supplies away from us.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">9.8</span><div class="w-clause-body">
+<p>Pay On Bill Fair Variable Dual / Pay On Bill Fair Variable Elec / Pay On Bill Fair Variable Gas / Home Dual SVT - POB / Home Elec SVT - POB / Home Dual E7 SVT - POB / / Home Elec E7 SVT - POB / Home Gas SVT - POB (Variable)</p>
+<p>9.8.1 This Tariff is made up of a Unit Rate and a daily Standing Charge for each fuel.</p>
+<p>9.8.2 Charges can be increased or decreased at any time. Where this is the case, and the changes are not to your advantage, we will give you reasonable notice of the changes. If you do not agree with the changes, you can switch to another supplier without penalty.</p>
+<p>9.8.3 In the event that you do not adhere to any Tariff Terms and Conditions, we reserve the right to move you onto this Tariff.</p>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-10" aria-labelledby="t-10-title">
+<h2 id="t-10-title">10. Billing</h2>
+<div class="w-clause"><span class="w-clause-num">10.1</span><div class="w-clause-body">
+<p>Billing is a monthly cycle.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">10.2</span><div class="w-clause-body">
+<p>Your statement will show your consumption for the relevant period and the associated cost, by multiplying your consumed kWh by the Tariff Unit Rates, and the appropriate number of days Standing Charge.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">10.3</span><div class="w-clause-body">
+<p>If you fail to provide a meter read, or the meter read is not provided on your billing day, your bill will be made up of estimated meter reads, either in full or for the period between your meter read submission and your billing day.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">10.4</span><div class="w-clause-body">
+<p>If you believe there are errors on your bill, you must contact us immediately to resolve the error.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">10.5</span><div class="w-clause-body">
+<p>At any given time, we will usually seek to bill you for any amount we reasonably consider has been consumed within the last 12 months. However, there are some exceptions in which we can backbill you for earlier Charges:</p>
+<ul>
+<li>Where the bill owed was issued prior to 1st May 2018.</li>
+<li>Where you received a bill for the relevant charge within a 12-month timeframe however that timeframe has now lapsed due to your failure to make payment.</li>
+<li>If your meter is not working correctly and you've not allowed us to fix it or if you've acted unlawfully and tampered with your meter.</li>
+<li>We have been unable to bill you as normal due to unreasonable or obstructive behaviour on your part.</li>
+<li>Any other circumstances which as required by a regulatory authority (such as Ofgem).</li>
+</ul>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-11" aria-labelledby="t-11-title">
+<h2 id="t-11-title">11. Your Meter and Access to Your Property</h2>
+<div class="w-clause"><span class="w-clause-num">11.1</span><div class="w-clause-body">
+<p>We are not currently taking on prepayment meters, so where we refer to meters it will always mean credit meters.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">11.2</span><div class="w-clause-body">
+<p>If you have a smart meter, we will take reasonable steps to connect to your meter. There may be circumstances outside of our control that limit our ability to connect to your meter, in which case the meter will revert to standard Traditional meter functionality, meaning you will need to provide monthly meter reads. If we are able to connect to your smart meter, we will inform you of our intention to do so and, where possible, will take meter reads automatically from your meter.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">11.3</span><div class="w-clause-body">
+<p>You are responsible for ensuring your property has an appropriate credit meter installed that meets all the following requirements:</p>
+<ul>
+<li>It is capable of measuring the energy supplied to your property.</li>
+<li>Maintenance and legal compliance checks are carried out for all pipes, equipment, wires and other fittings.</li>
+<li>It is suitable and meets industry standards for safety and accuracy.</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">11.4</span><div class="w-clause-body">
+<p>You are responsible for ensuring that your metering equipment is not lost, stolen or damaged. In this contract metering equipment means the meter itself and all equipment required to operate your meter.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">11.5</span><div class="w-clause-body">
+<p>If you discover any damage, fault or other issue with your metering equipment, you must tell us immediately.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">11.6</span><div class="w-clause-body">
+<p>We are allowed to install, maintain, read, disconnect, repair or replace any metering equipment.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">11.7</span><div class="w-clause-body">
+<p>You must pay any Charges and costs in connection with removing, inspecting, replacing or repairing the metering equipment at your property.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">11.8</span><div class="w-clause-body">
+<p>You agree to give us or anyone acting on our behalf safe access to your property and all metering equipment. If there are obstructions preventing us accessing your metering equipment, you must remove them.</p>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-12" aria-labelledby="t-12-title">
+<h2 id="t-12-title">12. Payment Methods</h2>
+<div class="w-clause"><span class="w-clause-num">12.1</span><div class="w-clause-body">
+<p>You agree to pay for your Supply in advance unless your Supply Start date is before the date your first payment is taken.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">12.2</span><div class="w-clause-body">
+<p>We will add VAT to our Charges at the applicable rate (currently 5% for domestic energy usage and 20% for any other Charges)</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">12.3</span><div class="w-clause-body">
+<p>You are responsible for paying us for the supply until you have cleared all outstanding Charges including paying any Charges or debts you have accrued which remain outstanding after your contract ends.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">12.4</span><div class="w-clause-body">
+<p>You must have a Direct Debit in place for the entire duration of your contract, including after your switch date if your account is still in arrears. We are unable to cancel any collections in our system with less than 10 working days' notice.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">12.5</span><div class="w-clause-body">
+<p>We will adhere to the Direct Debit guarantee. A copy of this is available upon request.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">12.6</span><div class="w-clause-body">
+<p>If your Direct Debit fails due to insufficient funds, we will let you know and may re-present the automated instruction within 10 Calendar Days.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">12.7</span><div class="w-clause-body">
+<p>Automatic Direct Debit reviews are performed at regular intervals to ensure you are not paying too much or too little for your energy. Where necessary we will adjust your Direct Debit to ensure it is sufficient to cover your usage..</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">12.8</span><div class="w-clause-body">
+<p>Direct Debit reviews may take debit or credit balances into account and the value be adjusted accordingly.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">12.9</span><div class="w-clause-body">
+<p>You are primarily responsible to ensure that you are paying enough for your energy.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">12.10</span><div class="w-clause-body">
+<p>We can accept payment by Debit or Credit card, by bank transfer or cheques. Any non-Direct Debit payments must include your Home Energy account number in order to be allocated against your account.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">12.11</span><div class="w-clause-body">
+<p>If you do not pay by Direct Debit, we reserve the right to change your Tariff to our Standard Variable Tariff. You will still be responsible for paying for the supply in full each month by an alternative Payment Method agreed with us.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">12.12</span><div class="w-clause-body">
+<p>Any missed or late payments will incur a charge of £25 for each missed payment. This includes failure to pay via the required payment method of Direct Debit, unsuccessful Direct Debit collection or cancellation of your Direct Debit mandate.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">12.13</span><div class="w-clause-body">
+<p>It is your responsibility to cancel your Direct Debit once you have switched your energy supply to another supplier and you have paid all your outstanding Charges. We cannot be held liable if you fail to cancel your Direct Debit and it remains in place.</p>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-13" aria-labelledby="t-13-title">
+<h2 id="t-13-title">13. Refunds</h2>
+<div class="w-clause"><span class="w-clause-num">13.1</span><div class="w-clause-body">
+<p>Credit Balance Refunds</p>
+<ul>
+<li>We will conduct an assessment of your account upon receipt of a request for refund.</li>
+<li>If you request a refund, you must have provided a meter read within the preceding 30 calendar days of your request. If you have not provided a meter read within this time period, we will be unable to progress your refund request.</li>
+<li>In order to be eligible for a refund, you must have an active Direct Debit in place, where applicable for the Tariff you are on.</li>
+<li>We reserve the right to determine the value due for refund, based on your account balance and forecast usage over a 12 month period.</li>
+<li>You will be informed whether your refund request can be accepted following our assessment. If we are unable to refund you, we will tell you why.</li>
+<li>We aim to process your refund within 10 working days following successful assessment, but there may be factors that delay the refund timescale.</li>
+<li>Your refund will be paid into the bank account used for your Direct Debit payments.</li>
+<li>If you are refunded too much, you must repay the overpayment to Home Energy immediately.</li>
+<li>In order to responsibly ensure that your account does not fall into arrears, we may have to refuse certain refund requests.</li>
+<li>If, after a refund has been paid, your account falls into debit, or there is insufficient credit in your account, we reserve the right to review your Direct Debit to ensure you are paying for consumption.</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">13.2</span><div class="w-clause-body">
+<p>Final Bill Refunds</p>
+<ul>
+<li>We cannot commence the refund process until we have received your opening meter reads from your new supplier, and your Final Bill has been generated.</li>
+<li>Your refund will be issued within 10 working days from your Final Bill being generated.</li>
+<li>Your refund will be paid into the bank account used for your Direct Debit payments.</li>
+<li>If you are refunded too much, you must repay the overpayment to Home Energy immediately.</li>
+</ul>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-14" aria-labelledby="t-14-title">
+<h2 id="t-14-title">14. Having Trouble Paying</h2>
+<div class="w-clause"><span class="w-clause-num">14.1</span><div class="w-clause-body">
+<p>If you are having trouble paying your bill, you should contact us immediately to discuss payment options available to you.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">14.2</span><div class="w-clause-body">
+<p>If you do not pay your bill on time, we may be able to offer a payment plan according to your circumstances, ensuring any new Charges are also paid for.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">14.3</span><div class="w-clause-body">
+<p>You may be able to obtain independent advice from organisations such as Citizens Advice Bureau.</p>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-15" aria-labelledby="t-15-title">
+<h2 id="t-15-title">15. Debt Management</h2>
+<div class="w-clause"><span class="w-clause-num">15.1</span><div class="w-clause-body">
+<p>We can add the amount of your debt to your next bill.</p>
+<ul>
+<li>We can add the amount of your debt to your next bill.</li>
+<li>We can require you to bring your account up to date by using alternative methods of payment.</li>
+<li>We can change the amount of your Direct Debit to recover overdue Charges.</li>
+<li>We charge you a late/missed payment fee of £25 per late/missed payment in accordance with Clause 11.</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">15.2</span><div class="w-clause-body">
+<p>If you miss 2 or more payments, we reserve the right to alter your payment method and move you to our Standard Variable Tariff and require you to pay the full account balance each month (including any arrears)</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">15.3</span><div class="w-clause-body">
+<p>We can take such steps as are necessary to recover the sums due to us, which may include employing a debt collection agency.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">15.4</span><div class="w-clause-body">
+<p>We can recover from you all costs incurred by us in pursuing your non-payment, including bank Charges due to cancelled or failed payments, the cost of visiting you, including through any debt collection agency, getting a warrant to enter your property and installing a Smart Meter which we can switch into prepayment mode</p>
+<ul>
+<li>We can charge you interest at 4% per year above the current Bank of England base rate, which will be charged on the overdue amount you owe until you pay the overdue amount plus interest.</li>
+<li>In accordance with Clause 17, we can temporarily suspend or permanently disconnect the supply under warrant (if necessary)</li>
+</ul>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-16" aria-labelledby="t-16-title">
+<h2 id="t-16-title">16. Moving Home</h2>
+<div class="w-clause"><span class="w-clause-num">16.1</span><div class="w-clause-body">
+<p>If you are moving house, you must inform us of the date you are moving and provide us with a meter reading.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">16.2</span><div class="w-clause-body">
+<p>You are responsible for paying all Charges up to and including the day you move out.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">16.3</span><div class="w-clause-body">
+<p>You must provide us with a meter read(s) on the day you vacate your property. We will use the read(s) you provide to generate a final bill.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">16.4</span><div class="w-clause-body">
+<p>If you do not provide us with your meter read(s), we will use the new occupants meter read(s) or an estimate to generate your final bill.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">16.5</span><div class="w-clause-body">
+<p>You must provide us with a forwarding address so we can send you your final bill or in case of any other correspondence.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">16.6</span><div class="w-clause-body">
+<p>If you do not inform us that you are moving house, we will use the new occupants start date as the end date for your contract.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">16.7</span><div class="w-clause-body">
+<p>If you ask us to supply your new home, we'll set up a new contract for your new property. Your old account will be closed as soon as any outstanding balance is paid or the balance may be transferred to your new account. It will take 21 days from you notifying us you want us to supply your new property.</p>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-17" aria-labelledby="t-17-title">
+<h2 id="t-17-title">17. Complaints</h2>
+<div class="w-clause"><span class="w-clause-num">17.1</span><div class="w-clause-body">
+<p>You can submit a complaint by:</p>
+<ul>
+<li>Emailing us at hello@homeenergy.co.uk</li>
+<li>Using our online web chat at https://www.homeenergy.co.uk</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">17.2</span><div class="w-clause-body">
+<p>You can view our full complaints procedure at</p>
+<ul class="w-links">
+<li><a href="site-complaints.html">https://www.homeenergy.co.uk/complaints/</a></li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">17.3</span><div class="w-clause-body">
+<p>If you need independent advice at any time you can contact Citizens Advice by phone on 03454 040506 or visit their website at Their service is free, independent and confidential</p>
+<ul class="w-links">
+<li><a href="https://www.citizensadvice.org.uk/energy" rel="noopener" target="_blank">www.citizensadvice.org.uk/energy.</a></li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">17.4</span><div class="w-clause-body">
+<p>When you submit a formal complaint, we will do everything in our power to resolve the issue.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">17.5</span><div class="w-clause-body">
+<p>If we cannot find a mutually acceptable solution, we will write to you to explain our position and our best offer. This is known as a deadlock letter.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">17.6</span><div class="w-clause-body">
+<p>In the event of you not wanting to accept the suggestion in the deadlock letter, or if the issue is ongoing for more than eight weeks, you can then refer the issue to the Energy Ombudsman.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">17.7</span><div class="w-clause-body">
+<p>You can contact the Ombudsman Services: Energy through their website by phone 0330 440 1624 email or in writing PO Box 966, Warrington, WA4 9D.</p>
+<ul class="w-links">
+<li><a href="http://www.ombudsman-services.org/" rel="noopener" target="_blank">www.ombudsman-services.org,</a></li>
+<li><a href="mailto:enquries@os-energy.org">enquries@os-energy.org</a></li>
+</ul>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-18" aria-labelledby="t-18-title">
+<h2 id="t-18-title">18. Disconnecting Your Supply</h2>
+<div class="w-clause"><span class="w-clause-num">18.1</span><div class="w-clause-body">
+<p>If we have had to suspend or disconnect your supply:</p>
+<ul>
+<li>You fail to pay your bill on time.</li>
+<li>We have reason to believe your metering equipment may have been tampered with or damaged.</li>
+<li>We are required to do so by any law, code or agreement.</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">18.2</span><div class="w-clause-body">
+<p>If we have had to suspend or disconnect your supply:</p>
+<ul>
+<li>We can ask for a security deposit before we restart or reconnect your supply.</li>
+<li>You must reimburse us for the cost of suspending or disconnecting the supply, as well the cost for restarting or reconnecting your supply.</li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">18.3</span><div class="w-clause-body">
+<p>We reserve the right to terminate this contract if we believe that you are behaving inappropriately or in violation of applicable laws or regulations; for example, if you are verbally abusive or behave offensively towards our staff.</p>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-19" aria-labelledby="t-19-title">
+<h2 id="t-19-title">19. Our Liability</h2>
+<div class="w-clause"><span class="w-clause-num">19.1</span><div class="w-clause-body">
+<p>This contract doesn't exclude any liability that we aren't allowed to exclude by law.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">19.2</span><div class="w-clause-body">
+<p>Our liability (including for negligence and breach of statutory duty) is limited to £10,000 for each unconnected event that we're directly responsible for, or £10,000 in total for any connected series of events that we're directly responsible for, and which has caused you loss or damage.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">19.3</span><div class="w-clause-body">
+<p>We aren't liable for any loss or damage (including negligence and breach of statutory duty) that we couldn't reasonably have expected would result from breach of this contract at the time (consequential losses).</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">19.4</span><div class="w-clause-body">
+<p>We cannot be held liable for any loss or damage resulting from circumstances out of our control or relating to the actions of a third party.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">19.5</span><div class="w-clause-body">
+<p>If we're required or entitled to take action under our gas supply licence, electricity supply licence or any other rules that are binding on us, we won't be in breach of this contract.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">19.6</span><div class="w-clause-body">
+<p>We can't guarantee that the supply will be uninterrupted and cannot be held liable for this.</p>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-20" aria-labelledby="t-20-title">
+<h2 id="t-20-title">20. Using Personal Information</h2>
+<div class="w-clause"><span class="w-clause-num">20.1</span><div class="w-clause-body">
+<p>You agree that we can use your personal information and data in accordance with our privacy policy, which you can find at</p>
+<ul class="w-links">
+<li><a href="site-privacy.html">https://www.homeenergy.co.uk/Privacy</a></li>
+</ul>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-21" aria-labelledby="t-21-title">
+<h2 id="t-21-title">21. Digital and Personal Security</h2>
+<div class="w-clause"><span class="w-clause-num">21.1</span><div class="w-clause-body">
+<p>We will only ever visit by appointment with customers, and we will never show up without having verified a suitable time with the account holder first (unless it is in regard to debt collection action)</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">21.2</span><div class="w-clause-body">
+<p>We do not and will never have sales agents working door-to-door without a scheduled appointment. If anybody knocks on your door claiming to be a representative, please turn them away and call us on 0800 092 7407 to verify their identity.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">21.3</span><div class="w-clause-body">
+<p>Please keep all personal information to yourself, including online user information which you should not write down or share with anybody.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">21.4</span><div class="w-clause-body">
+<p>If you think someone might know your password, change it straight away online or through one of our customer representatives. We can give you a temporary password which you should then change via your online portal.</p>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-22" aria-labelledby="t-22-title">
+<h2 id="t-22-title">22. Emergencies and Safety</h2>
+<div class="w-clause"><span class="w-clause-num">22.1</span><div class="w-clause-body">
+<p>If you have a gas emergency, you must report it on 0800 111 999</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">22.2</span><div class="w-clause-body">
+<p>If you have an electricity emergency, you must report it to your local electricity distributor – their contact details can be found at</p>
+<ul class="w-links">
+<li><a href="http://www.energynetworks.org/info/faqs/who-is-my-network-operator" rel="noopener" target="_blank">http://www.energynetworks.org/info/faqs/who-is-my-network-operator</a></li>
+</ul>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">22.3</span><div class="w-clause-body">
+<p>You must not use the supply in any way that endangers people or property, or that could interrupt the supply of any other property.</p>
+</div></div>
+<div class="w-clause"><span class="w-clause-num">22.4</span><div class="w-clause-body">
+<p>We can restrict the supply if we think you are using it in a way that is unsafe or if we are required to by any legal or other requirement that is binding on us.</p>
+</div></div>
+</section>
+<section class="w-terms-section" id="t-23" aria-labelledby="t-23-title">
+<h2 id="t-23-title">23. National Terms of Connection (NTC)</h2>
+<ul>
+<li>Your supplier is acting on behalf of your network operator to make an agreement with you.</li>
+<li>The agreement is that you and your network operator both accept the NTC and agree to keep to its conditions.</li>
+<li>This will happen from the time that you enter into this contract, and it affects your legal rights. The NTC is a legal agreement.</li>
+<li>It sets out rights and duties in relation to the connection where your network operator delivers electricity to, or accepts electricity from, your home or business.</li>
+<li>If you want a copy of the NTC or have any questions about it, please write to: Energy Networks Association, 6th Floor, Dean Bradley House, 52 Horseferry Road, London SW1P 2AF</li>
+<li>You can also phone 0207 706 5137 or see the website at http://www.connectionterms.org.uk</li>
+</ul>
+</section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="w-footer">
+      <div class="w-wrap">
+        <div class="w-footer-top">
+          <a class="wordmark" href="site.html" aria-label="Home Energy, home">Home Energy</a>
+          <div class="w-social">
+            <p>Follow us on social media</p>
+            <ul>
+              <li>
+                <a href="#" data-demo="Facebook" aria-label="Home Energy on Facebook">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21z" /></svg>
+                </a>
+              </li>
+              <li>
+                <a href="#" data-demo="X" aria-label="Home Energy on X">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3.5h3l-6.6 7.5 7.8 9.5h-6.1l-4.8-5.9-5.5 5.9h-3l7.1-8L2 3.5h6.2l4.3 5.4zm-1 15.3h1.7L7.3 5.1H5.5z" /></svg>
+                </a>
+              </li>
+              <li>
+                <a href="#" data-demo="LinkedIn" aria-label="Home Energy on LinkedIn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.9 20H3.6V9.3h3.3zM5.2 7.8a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8zM20.4 20h-3.3v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20h-3.3V9.3h3.2v1.5c.4-.8 1.5-1.7 3.1-1.7 3.3 0 4 2.2 4 5z" /></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="w-footer-cols">
+          <section aria-labelledby="w-foot-contact">
+            <h2 id="w-foot-contact">Contact</h2>
+            <ul>
+              <li><a href="tel:08000927407">0800 092 7407</a></li>
+              <li><a href="mailto:hello@homeenergy.co.uk">hello@homeenergy.co.uk</a></li>
+              <li>
+                <address>
+                  Home Energy Trading Ltd<br />
+                  33 Warple Mews, Warple Way<br />
+                  London, United Kingdom, W3 0RX<br />
+                  Registered in England and Wales<br />
+                  with company number 10364306.
+                </address>
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="w-foot-page">
+            <h2 id="w-foot-page">Page</h2>
+            <ul>
+              <li><a href="site-about.html">About</a></li>
+              <li><a href="site-our-energy.html">Our Energy</a></li>
+              <li><a href="#" data-demo="Business Energy">Business Energy</a></li>
+              <li><a href="#" data-demo="Help Center">Help Center</a></li>
+            </ul>
+          </section>
+          <section aria-labelledby="w-foot-more">
+            <h2 id="w-foot-more">More</h2>
+            <ul>
+              <li><a href="#" data-demo="FAQs">FAQs</a></li>
+              <li><a href="site-terms.html">Terms and conditions</a></li>
+              <li><a href="site-privacy.html">Privacy</a></li>
+              <li><a href="site-complaints.html">Complaints</a></li>
+              <li><a href="site-anti-slavery.html">Anti-Slavery</a></li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="w-footer-base">
+          <p>Like most websites, Home Energy uses cookies. Read our <a href="site-cookies.html">Cookie Policy</a> for more information.</p>
+          <p>© 2026 - Home Energy</p>
+        </div>
+      </div>
+    </footer>
+
+    <section class="w-cookie" data-cookie aria-labelledby="w-cookie-title">
+      <h2 id="w-cookie-title">Cookie Policy</h2>
+      <div class="w-cookie-copy">
+        <p>Like most websites, Home Energy uses cookies. In order to deliver a personalised, responsive service and to improve the site, we remember and store informa ion on how you use it. This is done using simple text files called cookies which sit on your device.</p>
+        <p>These cookies are completely safe and secure and will never contain any sensitive information. They are only used by Home Energy or the trusted partners we work with. For more information, read our <a href="site-cookies.html">Cookie Policy</a>.</p>
+        <p>If you do not agree, please refer to the 'Managing Cookies' section of our <a href="site-cookies.html#managing-cookies">Cookie Policy</a>, and click on the link relevant to your browser. However, please note, that changing your cookie settings may affect your ability to access and use this website as intended.</p>
+      </div>
+      <div class="w-cookie-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-cookie-choice="denied">DENY</button>
+        <button type="button" class="btn btn-primary btn-sm" data-cookie-choice="accepted">ACCEPT</button>
+      </div>
+    </section>
+
+    <div class="w-chat">
+      <p class="w-chat-bubble" aria-hidden="true">Hi. Need any help?</p>
+      <button type="button" class="w-chat-btn" data-chat aria-label="Hi. Need any help? Chat with us">
+        <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 4.2A1.7 1.7 0 0 1 4.2 2.5h9.6a1.7 1.7 0 0 1 1.7 1.7v6.1a1.7 1.7 0 0 1-1.7 1.7H8l-3.6 3v-3h-.2a1.7 1.7 0 0 1-1.7-1.7z" /></svg>
+      </button>
+    </div>
+
+    <div class="sheet-backdrop" data-menu-close></div>
+    <div class="menu-sheet w-sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" data-menu>
+      <div class="sheet-head">
+        <span class="wordmark">Home Energy</span>
+        <button type="button" class="icon-btn" data-menu-close aria-label="Close menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <nav class="w-sheet-nav" aria-label="Main">
+        <details class="w-sheet-group">
+          <summary>About Us <svg class="icon" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg></summary>
+          <a href="site-about.html">Our Story</a>
+          <a href="site-our-energy.html">Our Energy</a>
+        </details>
+        <a class="w-sheet-link" href="#" data-demo="Business Energy">Business Energy</a>
+        <details class="w-sheet-group">
+          <summary>Help Centre <svg class="icon" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg></summary>
+          <a href="#" data-demo="FAQ">FAQ</a>
+          <a href="#" data-demo="Connect">Connect</a>
+          <a href="site-whd.html" data-whd>Warm Home Discount</a>
+        </details>
+        <details class="w-sheet-group">
+          <summary>Account <svg class="icon" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg></summary>
+          <a href="index.html">Submit a Meter reading</a>
+          <a href="index.html">Make a Payment</a>
+        </details>
+      </nav>
+      <div class="sheet-section">
+        <span class="cap">Appearance</span>
+        <div class="segmented wide" role="radiogroup" aria-label="Appearance" data-theme-control>
+          <button type="button" role="radio" data-theme-value="light">Light</button>
+          <button type="button" role="radio" data-theme-value="dark">Dark</button>
+        </div>
+      </div>
+      <a class="btn btn-primary btn-block w-sheet-signin" href="index.html">Sign in</a>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <script src="js/site.js?v=5"></script>
+  </body>
+</html>

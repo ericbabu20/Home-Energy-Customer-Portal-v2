@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f4f0" />
+    <meta name="description" content="How Home Energy collects, uses and protects your personal information." />
+    <title>Privacy Policy · Home Energy</title>
+    <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/styles.css?v=131" />
+    <link rel="stylesheet" href="css/site.css?v=7" />
+    <script src="js/theme.js?v=10"></script>
+    <script src="js/site-boot.js?v=4"></script>
+  </head>
+  <body class="w-body" data-page="privacy">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <section class="w-banner" data-site-banner aria-labelledby="w-banner-title">
+      <div class="w-wrap w-banner-inner">
+        <span class="w-banner-ico" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 18 18"><path d="M2.5 4.2A1.7 1.7 0 0 1 4.2 2.5h9.6a1.7 1.7 0 0 1 1.7 1.7v6.1a1.7 1.7 0 0 1-1.7 1.7H8l-3.6 3v-3h-.2a1.7 1.7 0 0 1-1.7-1.7z" /></svg>
+        </span>
+        <div class="w-banner-copy">
+          <h2 id="w-banner-title">Please use Live Chat to contact us</h2>
+          <p>To help us keep our phone lines available for customers who need them most, we encourage you to use our live chat service. Our friendly support team is ready to assist you with your queries. You can also submit meter readings, explore available tariffs, view your bills and manage your account quickly and conveniently through our website or mobile app.</p>
+        </div>
+        <button type="button" class="icon-btn w-banner-close" data-banner-close aria-label="Dismiss this message">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <header class="site-header glass-bar w-header" data-header>
+      <a class="wordmark" href="site.html" aria-label="Home Energy, home">Home Energy</a>
+
+      <nav class="w-nav" aria-label="Main">
+        <ul class="w-nav-list">
+          <li class="w-nav-group">
+            <button type="button" class="w-nav-btn" data-drop-toggle aria-expanded="false" aria-controls="w-drop-about">
+              About us
+              <svg class="icon" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg>
+            </button>
+            <ul class="w-drop" id="w-drop-about" hidden>
+              <li><a href="site-about.html">Our Story</a></li>
+              <li><a href="site-our-energy.html">Our Energy</a></li>
+            </ul>
+          </li>
+          <li><a class="w-nav-btn" href="#" data-demo="Business Energy">Business Energy</a></li>
+          <li class="w-nav-group">
+            <button type="button" class="w-nav-btn" data-drop-toggle aria-expanded="false" aria-controls="w-drop-help">
+              Help Centre
+              <svg class="icon" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg>
+            </button>
+            <ul class="w-drop" id="w-drop-help" hidden>
+              <li><a href="#" data-demo="FAQ">FAQ</a></li>
+              <li><a href="#" data-demo="Connect">Connect</a></li>
+              <li data-whd><a href="site-whd.html">Warm Home Discount</a></li>
+            </ul>
+          </li>
+          <li class="w-nav-group">
+            <button type="button" class="w-nav-btn" data-drop-toggle aria-expanded="false" aria-controls="w-drop-account">
+              Account
+              <svg class="icon" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg>
+            </button>
+            <ul class="w-drop" id="w-drop-account" hidden>
+              <li><a href="index.html">Submit a Meter Reading</a></li>
+              <li><a href="index.html">Make a Payment</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions w-actions">
+        <div class="proto-menu">
+          <button type="button" class="proto-toggle" data-proto-toggle aria-expanded="false" aria-controls="proto-panel">
+            Prototype
+            <svg class="icon" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg>
+          </button>
+          <section class="proto-panel" id="proto-panel" data-proto-panel hidden aria-label="Prototype settings">
+            <p class="proto-note">Warm Home Discount</p>
+            <div class="proto-choices" role="radiogroup" aria-label="Warm Home Discount">
+              <button type="button" role="radio" data-proto="whd" data-value="on" aria-checked="true">Switched on</button>
+              <button type="button" role="radio" data-proto="whd" data-value="off" aria-checked="false">Switched off</button>
+            </div>
+            <div class="proto-group">
+              <p class="proto-note">When a customer presses Quote me</p>
+              <div class="proto-choices" role="radiogroup" aria-label="When a customer presses Quote me">
+                <button type="button" role="radio" data-proto="quote" data-value="maint" aria-checked="true">Show the maintenance popup</button>
+                <button type="button" role="radio" data-proto="quote" data-value="none" aria-checked="false">Quote journey (not built yet)</button>
+              </div>
+            </div>
+            <div class="proto-group">
+              <p class="proto-note">Warm Home Discount application</p>
+              <div class="proto-choices" role="radiogroup" aria-label="Warm Home Discount application">
+                <button type="button" role="radio" data-proto="whdResult" data-value="ok" aria-checked="true">Application is received</button>
+                <button type="button" role="radio" data-proto="whdResult" data-value="fail" aria-checked="false">Something goes wrong</button>
+              </div>
+            </div>
+            <div class="proto-group">
+              <button type="button" class="link-btn" data-proto-reset="banner">Show the top banner again</button>
+              <button type="button" class="link-btn" data-proto-reset="cookies">Show the cookie banner again</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="segmented" role="radiogroup" aria-label="Appearance" data-theme-control>
+          <button type="button" role="radio" data-theme-value="light" aria-label="Light">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          </button>
+          <button type="button" role="radio" data-theme-value="dark" aria-label="Dark">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>
+          </button>
+        </div>
+
+        <a class="btn btn-primary btn-sm w-signin" href="index.html">Sign in</a>
+
+        <button type="button" class="menu-trigger" data-menu-open aria-haspopup="dialog" aria-controls="menu-sheet" aria-expanded="false">
+          <span class="w-menu-label">Menu</span>
+          <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="w-main">
+      <section class="w-wrap w-legal" aria-labelledby="w-privacy-title">
+        <h1 class="page-title w-title" id="w-privacy-title"><span class="page-mark" aria-hidden="true"></span>Privacy Policy</h1>
+
+        <div class="card w-prose rise">
+          <h2>Introduction</h2>
+          <p>Home Energy is committed to protecting the privacy and security of your personal information. We take care to protect the privacy of our customers and users of our products that communicate (online or offline) with us, over the phone, through our websites and social media platforms.</p>
+          <p>We have therefore developed this privacy notice to inform you of the data we collect, what we do with your information, what we do to keep it secure as well as the rights and choices you have over your personal information.</p>
+
+          <h2>Who are we?</h2>
+          <p>Home Energy Ltd is a company registered in England and Wales (company number 10364306). Home Energy provides energy supply services to UK customers.</p>
+          <p>The data controller is Home Energy.</p>
+          <p>Home Energy Trading Ltd 33 Warple Mews, Warple Way London United Kingdom W3 0RX Registered in England and Wales Company number: 10364306</p>
+          <p>Or email us at <a href="mailto:Privacy@homeenergy.co.uk">Privacy@homeenergy.co.uk</a></p>
+
+          <h2>When do we collect your personal data?</h2>
+          <p>We may collect your personal data in the following circumstances:</p>
+          <p>When we create or administer an account for you.</p>
+          <p>When you contact us by any means including by phone, in writing, by email or online channels including social media.</p>
+          <p>When you register and use any of our online services.</p>
+          <p>From your meter, including SMART meters.</p>
+          <p>When you have given a third party permission to share with us the information they hold about you.</p>
+          <p>When you visit our websites such as cookies, online forms.</p>
+          <p>When you enter competitions.</p>
+          <p>We also collect data from publicly available sources, such as the electoral roll and Land Registry, where information is made public by law.</p>
+
+          <h2>What do we collect and use?</h2>
+          <h3>Your contact details and the contact details of people associated with your account:</h3>
+          <p>This includes information that allows us to contact you directly, such as your name, email address, telephone number and addresses associated with your account.</p>
+          <h3>Account information and details of other people linked to your account:</h3>
+          <p>Information about your account with Home Energy including Home Energy login details for our websites, age, date of birth, unique account number, contract details, household details, property type, nominees, executors, or people with power of attorney and their details, or someone else set up to pay your bill, premises details, previous supplier, proposed new supplier, meter and gas point numbers, meter details, energy use and consumption pattern, tariff details, complaints details, incident details, dispatch appointment details and notes added to your account.</p>
+          <h3>Vulnerability information:</h3>
+          <p>Information that allows us to understand whether you are in a vulnerable situation, including health and disability information.</p>
+          <h3>Contemporaneous Notes:</h3>
+          <p>Records of site visits by third parties including meter readers and debt recovery agents.</p>
+          <h3>Financial Information:</h3>
+          <p>Information that allows us to understand your creditworthiness and financial position.</p>
+          <h3>Transaction and payment information:</h3>
+          <p>Credit / debit card details and bank account details you provide to make payment for the product and services you purchase from us.</p>
+          <h3>Account History:</h3>
+          <p>Records of your previous account if you have used our service previously.</p>
+          <h3>Responses to competitions:</h3>
+          <p>Your entries to competitions that we run.</p>
+          <h3>Records of your discussions with our customer service team, including call recordings, messages from social media and emails:</h3>
+          <p>When you share comments and opinions with us, ask questions or make a complaint we will keep a record of this. This includes when you send us emails, phone our customer service team, or contact us through social media such as through Twitter or on Facebook.</p>
+          <h3>How you use our website:</h3>
+          <p>We use technology such as cookies (subject to your cookie preferences). When you use our website, we collect information about the pages you look up and how you use them.</p>
+          <h3>Exercising your rights:</h3>
+          <p>If you exercise any of your statutory rights under data protection law, we will keep a record of this and how we respond.</p>
+          <h3>Sensitive or special category personal data:</h3>
+          <p>Different rules apply to data concerning race, ethnic origin, political opinions or beliefs, religious or other similar beliefs, trade union membership, physical or mental health, sexual life and any offences committed and sentences or court proceedings relating to actual or potential offences – these along with biometric and genetic data are all called sensitive or special category personal data.</p>
+          <p>Smart meter consumption data – in some circumstances of high frequency collection, smart meter consumption data may amount to special category data.</p>
+          <p>When we ask for special category data, we will make it clear to you which data is needed for the particular service and ensure we process the data lawfully.</p>
+          <p>You are not required to provide us any of the personal data described above, however, if you do not do so, you may not be able to purchase our products and services or the functionality of our services may be reduced.</p>
+          <p>Why do we need to collect and use your personal data, and what is our legal basis for processing it?</p>
+
+          <p>We process these items of your personal data to enter or fulfil the contract between us, including:</p>
+          <div class="w-table-wrap" tabindex="0" role="region" aria-label="Personal data we use to fulfil our contract with you">
+            <table class="w-table">
+              <thead><tr><th scope="col">Reasons or purpose</th><th scope="col">Personal data used</th></tr></thead>
+              <tbody>
+                <tr><td>Provide our services to you and maintain your account (including quality assurance purposes and handling any complaints you might make).</td><td>All personal information we collect as listed in section 4.</td></tr>
+                <tr><td>Take payment for our products and services and debt collection.</td><td>Your contact details and the contact details of people associated with your account. Account information and details of other people linked to your account. Financial information. Transaction and payment information. Delivery information. Purchase and account history. Location information.</td></tr>
+                <tr><td>Perform credit checks.</td><td>Your contact details and the contact details of people associated with your account. Financial information. Account information and details of other people linked to your account. Transaction and payment information.</td></tr>
+                <tr><td>To deliver service communications (such as bills) and tailoring those communications to your circumstances.</td><td>Your contact details and the contact details of people associated with your account. Financial information. Account information and details of other people linked to your account. Transaction and payment information.</td></tr>
+                <tr><td>Answer your complaints or questions.</td><td>The personal data which is necessary for us to deal with your complaint, which will depend on the nature of your complaint and your contact preferences. Your contact details and the contact details of people associated with your account. Account information and details of other people linked to your account. Transaction and payment information. Purchase and account history.</td></tr>
+                <tr><td>Showing your energy consumption.</td><td>Your contact details and the contact details of people associated with your account. Account information and details of other people linked to your account.</td></tr>
+                <tr><td>Providing industry flows to ensure you are charged the right amount for your energy supply.</td><td>Your contact details and the contact details of people associated with your account. Account information and details of other people linked to your account.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>We process these items of your personal data because we have a legal obligation to, including:</p>
+          <div class="w-table-wrap" tabindex="0" role="region" aria-label="Personal data we use because of a legal obligation">
+            <table class="w-table">
+              <thead><tr><th scope="col">Reasons or purpose</th><th scope="col">Personal data used</th></tr></thead>
+              <tbody>
+                <tr><td>Investigating misuse of your account, crime and fraud.</td><td>The personal data which is necessary for us to investigate the issue, which will depend on the nature of the problem. At a minimum, this will include your name and contact information and information about your account and transaction history.</td></tr>
+                <tr><td>Attending emergency situations (including gas leaks).</td><td>Your contact details and the contact details of people associated with your account. Account information and details of other people linked to your account. Vulnerability information.</td></tr>
+                <tr><td>Raising awareness of smart meters.</td><td>Your contact details and the contact details of people associated with your account. Account information and details of other people linked to your account.</td></tr>
+                <tr><td>Comply with OFGEM obligations.</td><td>Your contact details and the contact details of people associated with your account. Account information and details of other people linked to your account. Transaction and payment information. Anti-fraud information. Vulnerability information. Account history. Records of your discussions with our customer service team.</td></tr>
+                <tr><td>Understand the information we hold to ensure compliance with data protection legislation.</td><td>All personal information we collect as listed in Section 4.</td></tr>
+                <tr><td>Internal and statutory audits.</td><td>All personal information we collect as listed in Section 4.</td></tr>
+                <tr><td>Support customers who may be in vulnerable circumstances. (e.g. if you are on the Priority Services Register)</td><td>Your contact details and the contact details of people associated with your account. Account information and details of other people linked to your account. Vulnerability information.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Where we process your personal data because you have allowed us to.</p>
+          <div class="w-table-wrap" tabindex="0" role="region" aria-label="Personal data we use because you have allowed us to">
+            <table class="w-table">
+              <thead><tr><th scope="col">Reasons or purpose</th><th scope="col">Personal data used</th></tr></thead>
+              <tbody>
+                <tr><td>Collecting data from your smart meter more frequently.</td><td>Your contact details and the contact details of people associated with your account. Account information and details of other people linked to your account. Energy consumption.</td></tr>
+                <tr><td>Direct marketing</td><td>Your contact details and the contact details of people associated with your account. Account information and details of other people linked to your account. Financial information. Purchase and account history. Transaction and payment information. How you use websites. Advertising and Direct Marketing preferences and responses. Products and services that we have determined may be of interest to you.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Where we process your personal data so you cannot be identified any more.</p>
+          <p>We may anonymise and aggregate any of the personal data we hold (so that it does not identify you). We may use anonymised and aggregated information for purposes that include testing our IT systems, research, data analysis, improving our site and developing new products and services.</p>
+
+          <h2>About your consent</h2>
+          <p>Where we need your consent to process your data, we will clearly ask for it and will tell you why we are processing your data. When we collect special category data, we will always tell you why and how the information will be used.</p>
+          <p>Unless required to by law, we will not pass your special category data to a third party without your explicit consent. If you withdraw your consent, we will stop processing your data for the purpose for which you gave consent. This does not mean that we will no longer process your data – we may still process your data if we have another purpose with a different legal basis.</p>
+          <p>You are entitled to object to direct marketing (even though we may not need your consent to contact you with promotional material in the first place).</p>
+
+          <h2>Who do we share your personal data with?</h2>
+          <p>We share personal data with the following categories of third parties. We never sell your data to a third party for their own marketing use.</p>
+          <div class="w-table-wrap" tabindex="0" role="region" aria-label="Who we share your personal data with">
+            <table class="w-table">
+              <thead><tr><th scope="col">Who</th><th scope="col">Examples</th></tr></thead>
+              <tbody>
+                <tr><td>Debt collection agencies, solicitors to recover debt, Courts, High Court Enforcement Officers.</td><td>To recover debt.</td></tr>
+                <tr><td>Industry partners.</td><td>To comply with Ofgem Smart meter installation requirements, which can include companies who will install the smart meter.</td></tr>
+                <tr><td>Other energy companies, network companies and industry bodies.</td><td>Other energy companies and industry bodies, including National Grid and Xoserve, as part of industry initiatives, or to help make it easier for you to switch suppliers.</td></tr>
+                <tr><td>Regulators.</td><td>To ensure we meet licence conditions and current regulation:<ul><li>Information Commissioner’s Office (ICO)</li><li>Office of Gas and Electricity Markets (Ofgem)</li><li>Agents and auditors appointed by Ofgem</li></ul></td></tr>
+                <tr><td>Ombudsman services.</td><td>If you raise a dispute or complaint and are eligible for review by an ombudsman service, like the Energy Ombudsman Service, we may share information such as your contact details, meter readings, equipment, and payments.</td></tr>
+                <tr><td>Trial partners.</td><td>Companies we work with to test our new products and services.</td></tr>
+                <tr><td>Your Housing Association, Landlords, Councils and Letting Agencies.</td><td></td></tr>
+                <tr><td>Network operators and distributors.</td><td>National Grid.</td></tr>
+                <tr><td>Companies that help us run our business, support our IT infrastructure and further understand our customers.</td><td>Price Comparison Websites – To deliver energy tariffs for your comparison. Energy Ombudsman Service – To provide responses to your complaints and questions.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>How long will we keep your personal data?</h2>
+          <p>Whenever we collect or process your personal data, we will only keep it for as long as is necessary for the purpose for which it was collected.</p>
+
+          <h2>Our Website</h2>
+          <p>The website may involve use of a mechanism called “cookies”. A cookie is a small amount of data, which often includes an anonymous unique identifier, that is sent to your browser from a website’s computers and stored on your computer’s hard drive, if your browser settings permit it.</p>
+          <p>When you use our website, Home Energy may set and access cookies on your computer as described below. If you do not agree to this use of cookies you can adjust your browser settings to reject all cookies (each browser is different, so check the “Help” menu of your browser to learn how to do this). Alternatively, you can choose not to use our website.</p>
+          <p>Please note that if you choose to continue with use of our website without taking any further action in relation to cookies, we will consider that you agree to the use of cookies as described below. Home Energy does not use cookies to target advertising or to share information with social networking sites or other services.</p>
+          <p>In addition, Home Energy uses Google Analytics to help analyse how users use our sites. This analytical tool uses a cookie set by Google to collect standard internet log information and visitor behaviour information in an anonymous form. The information generated by the Google analytics cookie about your use of the Websites is transmitted to Google, and used to evaluate and compile statistical reports about this use for Home Energy.</p>
+          <p>Home Energy will not (and will not allow any third party to) use the statistical analytics tool to track or collect any personally identifiable information about users of our sites, and will not associate any data gathered by means of the Google statistical tool with any personally identifying information.</p>
+
+          <h2>What are your rights over your personal data?</h2>
+          <p>You may have the following rights in relation to your personal data:</p>
+          <p>The right to be informed about the personal data we collect, how your personal data is being used, and from whom we collect your personal data when we obtain it from other sources;</p>
+          <p>The right to access the personal data we hold about you;</p>
+          <p>The right to request the correction of inaccurate personal data we hold about you;</p>
+          <p>The right to request the blocking or deletion of your personal data in some circumstances;</p>
+          <p>The right to request that we port elements of your data either to you or another service provider;</p>
+          <p>The right to object to us processing your personal data (where we do so only because you have consented, or because we are using automated means to make decisions that affect you); and</p>
+          <p>The right to withdraw your consent.</p>
+          <p>You only have the benefits of some of the above rights in limited circumstances, which depend on the legal reason why we collected your personal data.</p>
+          <p>To exercise any of the above rights, or if you have any questions relating to your rights, please contact us using the details below.</p>
+
+          <h2>Direct Marketing</h2>
+          <p>Home Energy does not use direct marketing to sell its core services.</p>
+
+          <h2>Your Responsibilities</h2>
+          <p>You need to tell us when you are no longer liable to pay for our services. This could be, for example, because you have moved house, or it could be due to a change to the individuals who are jointly liable with you. If you do not tell us, it could result in incorrect data being processed, shared and used by debt recovery agencies, which in turn, may affect how other organisations view your creditworthiness.</p>
+
+          <h2>Getting in Touch</h2>
+          <p>If you have any privacy-related questions or comments, please contact Home Energy's Data Protection Officer by writing to:</p>
+          <p>Home Energy Trading Ltd 33 Warple Mews, Warple Way London United Kingdom W3 0RX</p>
+          <p>You can also contact our data protection officer at <a href="mailto:Privacy@homeenergy.co.uk">Privacy@homeenergy.co.uk</a></p>
+          <p>We are here to help and encourage you to contact us to resolve your complaint first.</p>
+          <p>If you are unhappy with the way we use your personal data, reach out to UK Information Commissioner’s Office (ICO).</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="w-footer">
+      <div class="w-wrap">
+        <div class="w-footer-top">
+          <a class="wordmark" href="site.html" aria-label="Home Energy, home">Home Energy</a>
+          <div class="w-social">
+            <p>Follow us on social media</p>
+            <ul>
+              <li>
+                <a href="#" data-demo="Facebook" aria-label="Home Energy on Facebook">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21z" /></svg>
+                </a>
+              </li>
+              <li>
+                <a href="#" data-demo="X" aria-label="Home Energy on X">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3.5h3l-6.6 7.5 7.8 9.5h-6.1l-4.8-5.9-5.5 5.9h-3l7.1-8L2 3.5h6.2l4.3 5.4zm-1 15.3h1.7L7.3 5.1H5.5z" /></svg>
+                </a>
+              </li>
+              <li>
+                <a href="#" data-demo="LinkedIn" aria-label="Home Energy on LinkedIn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.9 20H3.6V9.3h3.3zM5.2 7.8a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8zM20.4 20h-3.3v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20h-3.3V9.3h3.2v1.5c.4-.8 1.5-1.7 3.1-1.7 3.3 0 4 2.2 4 5z" /></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="w-footer-cols">
+          <section aria-labelledby="w-foot-contact">
+            <h2 id="w-foot-contact">Contact</h2>
+            <ul>
+              <li><a href="tel:08000927407">0800 092 7407</a></li>
+              <li><a href="mailto:hello@homeenergy.co.uk">hello@homeenergy.co.uk</a></li>
+              <li>
+                <address>
+                  Home Energy Trading Ltd<br />
+                  33 Warple Mews, Warple Way<br />
+                  London, United Kingdom, W3 0RX<br />
+                  Registered in England and Wales<br />
+                  with company number 10364306.
+                </address>
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="w-foot-page">
+            <h2 id="w-foot-page">Page</h2>
+            <ul>
+              <li><a href="site-about.html">About</a></li>
+              <li><a href="site-our-energy.html">Our Energy</a></li>
+              <li><a href="#" data-demo="Business Energy">Business Energy</a></li>
+              <li><a href="#" data-demo="Help Center">Help Center</a></li>
+            </ul>
+          </section>
+          <section aria-labelledby="w-foot-more">
+            <h2 id="w-foot-more">More</h2>
+            <ul>
+              <li><a href="#" data-demo="FAQs">FAQs</a></li>
+              <li><a href="site-terms.html">Terms and conditions</a></li>
+              <li><a href="site-privacy.html">Privacy</a></li>
+              <li><a href="site-complaints.html">Complaints</a></li>
+              <li><a href="site-anti-slavery.html">Anti-Slavery</a></li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="w-footer-base">
+          <p>Like most websites, Home Energy uses cookies. Read our <a href="site-cookies.html">Cookie Policy</a> for more information.</p>
+          <p>© 2026 - Home Energy</p>
+        </div>
+      </div>
+    </footer>
+
+    <section class="w-cookie" data-cookie aria-labelledby="w-cookie-title">
+      <h2 id="w-cookie-title">Cookie Policy</h2>
+      <div class="w-cookie-copy">
+        <p>Like most websites, Home Energy uses cookies. In order to deliver a personalised, responsive service and to improve the site, we remember and store informa ion on how you use it. This is done using simple text files called cookies which sit on your device.</p>
+        <p>These cookies are completely safe and secure and will never contain any sensitive information. They are only used by Home Energy or the trusted partners we work with. For more information, read our <a href="site-cookies.html">Cookie Policy</a>.</p>
+        <p>If you do not agree, please refer to the 'Managing Cookies' section of our <a href="site-cookies.html#managing-cookies">Cookie Policy</a>, and click on the link relevant to your browser. However, please note, that changing your cookie settings may affect your ability to access and use this website as intended.</p>
+      </div>
+      <div class="w-cookie-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-cookie-choice="denied">DENY</button>
+        <button type="button" class="btn btn-primary btn-sm" data-cookie-choice="accepted">ACCEPT</button>
+      </div>
+    </section>
+
+    <div class="w-chat">
+      <p class="w-chat-bubble" aria-hidden="true">Hi. Need any help?</p>
+      <button type="button" class="w-chat-btn" data-chat aria-label="Hi. Need any help? Chat with us">
+        <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 4.2A1.7 1.7 0 0 1 4.2 2.5h9.6a1.7 1.7 0 0 1 1.7 1.7v6.1a1.7 1.7 0 0 1-1.7 1.7H8l-3.6 3v-3h-.2a1.7 1.7 0 0 1-1.7-1.7z" /></svg>
+      </button>
+    </div>
+
+    <div class="sheet-backdrop" data-menu-close></div>
+    <div class="menu-sheet w-sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" data-menu>
+      <div class="sheet-head">
+        <span class="wordmark">Home Energy</span>
+        <button type="button" class="icon-btn" data-menu-close aria-label="Close menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <nav class="w-sheet-nav" aria-label="Main">
+        <details class="w-sheet-group">
+          <summary>About Us <svg class="icon" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg></summary>
+          <a href="site-about.html">Our Story</a>
+          <a href="site-our-energy.html">Our Energy</a>
+        </details>
+        <a class="w-sheet-link" href="#" data-demo="Business Energy">Business Energy</a>
+        <details class="w-sheet-group">
+          <summary>Help Centre <svg class="icon" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg></summary>
+          <a href="#" data-demo="FAQ">FAQ</a>
+          <a href="#" data-demo="Connect">Connect</a>
+          <a href="site-whd.html" data-whd>Warm Home Discount</a>
+        </details>
+        <details class="w-sheet-group">
+          <summary>Account <svg class="icon" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg></summary>
+          <a href="index.html">Submit a Meter reading</a>
+          <a href="index.html">Make a Payment</a>
+        </details>
+      </nav>
+      <div class="sheet-section">
+        <span class="cap">Appearance</span>
+        <div class="segmented wide" role="radiogroup" aria-label="Appearance" data-theme-control>
+          <button type="button" role="radio" data-theme-value="light">Light</button>
+          <button type="button" role="radio" data-theme-value="dark">Dark</button>
+        </div>
+      </div>
+      <a class="btn btn-primary btn-block w-sheet-signin" href="index.html">Sign in</a>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <script src="js/site.js?v=5"></script>
+  </body>
+</html>

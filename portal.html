@@ -9,7 +9,7 @@
     <title>Home · Home Energy</title>
     <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/styles.css?v=121" />
+    <link rel="stylesheet" href="css/styles.css?v=131" />
     <script src="js/theme.js?v=10"></script>
   </head>
   <body>
@@ -170,6 +170,35 @@
               </div>
             </div>
           </div>
+        </section>
+
+        <section class="card mo-home rise" data-mo-home hidden aria-labelledby="mo-home-title">
+          <div class="mo-home-copy">
+            <h2 id="mo-home-title">Moving out in progress</h2>
+            <ol class="mo-track">
+              <li class="is-done">
+                <b>Move-out date</b>
+                <span data-out="date"></span>
+              </li>
+              <li data-mo-home-read>
+                <b>Submit meter readings</b>
+                <span data-mo-home-later>On <b data-out="date"></b>, you'll need to submit your final meter readings online. If possible, take clear photos of the readings for your records.</span>
+                <span data-mo-home-sent hidden>Final meter readings received.</span>
+                <button type="button" class="link-btn" data-mo-guide-open data-mo-home-later>Important guidance on meter photo</button>
+              </li>
+            </ol>
+            <div class="mo-home-actions">
+              <button type="button" class="btn btn-secondary" data-mo-cancel>
+                <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M7 5V3h4v2M5 5l1 10h6l1-10" /></svg>
+                Cancel move out notice
+              </button>
+              <a class="btn btn-primary" href="moving-out.html?edit=1">
+                <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 2.5l3 3L6 15H3v-3z" /></svg>
+                Edit move out details
+              </a>
+            </div>
+          </div>
+          <img class="mo-home-art" src="assets/img/moving-out.webp" alt="" width="270" height="270" loading="lazy" />
         </section>
 
         <section class="card tariff-cta is-renew rise" data-home-tariff="renewal" hidden aria-labelledby="home-renew-title">
@@ -493,6 +522,6 @@
     </section>
 
     <div class="toast" role="status" aria-live="polite" data-toast></div>
-    <script src="js/app.js?v=76"></script>
+    <script src="js/app.js?v=84"></script>
   </body>
 </html>

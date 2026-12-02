@@ -9,7 +9,7 @@
     <title>Moving out · Home Energy</title>
     <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/styles.css?v=121" />
+    <link rel="stylesheet" href="css/styles.css?v=131" />
     <script src="js/theme.js?v=10"></script>
   </head>
   <body>
@@ -131,8 +131,8 @@
         </a>
       </nav>
 
-      <main id="main" class="content-panel move" data-moving>
-        <h1 class="page-title"><span class="page-mark" aria-hidden="true"></span>Moving out</h1>
+      <main id="main" class="content-panel book mo" data-moving>
+        <h1 class="page-title" tabindex="-1" data-mo-heading><span class="page-mark" aria-hidden="true"></span><span data-mo-title>Moving out</span></h1>
 
         <button type="button" class="address-picker m-address bare" data-address-open aria-haspopup="dialog" aria-controls="address-dialog" aria-expanded="false">
           <span class="meta">
@@ -142,334 +142,486 @@
           <svg class="icon chev" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg>
         </button>
 
-        <p class="sr-only" aria-live="polite" data-move-live></p>
+        <p class="sr-only" aria-live="polite" data-mo-live></p>
 
-        <section class="move-step" data-step="1" aria-labelledby="move-q1">
-          <p class="move-kicker">Step 1 of 6</p>
-          <h2 id="move-q1" tabindex="-1">When are you moving out?</h2>
-          <p class="move-lead">Pick the date you leave this home. Today or a past date asks for readings now. A future date sets a reminder.</p>
-          <div class="move-quick" role="group" aria-label="Quick dates">
-            <button type="button" class="btn btn-secondary btn-sm" data-quick="0">Today</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-quick="1">Tomorrow</button>
+        <div class="book-steps" data-mo-steps hidden>
+          <p class="book-step" id="mo-step" data-mo-step>Step 1 of 6: Moving out date</p>
+          <div class="book-progress" role="progressbar" aria-labelledby="mo-step" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" data-mo-progress>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
           </div>
-          <div class="move-card">
-            <div class="move-cal-head">
-              <button type="button" class="icon-btn" data-cal-prev aria-label="Previous month">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6" /></svg>
-              </button>
-              <h3 data-cal-title>November 2026</h3>
-              <button type="button" class="icon-btn" data-cal-next aria-label="Next month">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
-              </button>
-            </div>
-            <div class="move-cal" data-move-cal role="group" aria-label="Moving out date"></div>
-          </div>
-          <p class="move-selected" data-move-selected></p>
-          <p class="move-error" data-error="1" role="alert" hidden></p>
-          <div class="move-actions">
-            <a class="btn btn-secondary" href="portal.html">Back</a>
-            <button type="button" class="btn btn-primary" data-next>Continue</button>
-          </div>
-        </section>
+        </div>
 
-        <section class="move-step" data-step="2" hidden aria-labelledby="move-q2">
-          <p class="move-kicker">Step 2 of 6</p>
-          <h2 id="move-q2" tabindex="-1">Are your details still right?</h2>
-          <p class="move-lead">We’ll use these to confirm your notice and send the final bill.</p>
-          <div class="move-card move-rows">
-            <div class="move-row">
-              <div>
-                <span class="move-label">Name</span>
-                <span>Mr Keith Bastian</span>
-              </div>
-            </div>
-            <div class="move-row">
-              <div>
-                <span class="move-label">Email</span>
-                <span data-email-view>k.bastian@example.com</span>
-                <label class="move-field" data-email-edit hidden>
-                  <span class="sr-only">Email</span>
-                  <input class="move-input" type="email" data-email autocomplete="email" value="k.bastian@example.com" />
-                </label>
-              </div>
-              <button type="button" class="link-btn" data-edit="email">Edit</button>
-            </div>
-            <div class="move-row">
-              <div>
-                <span class="move-label">Mobile</span>
-                <span data-mobile-view>07700 900123</span>
-                <label class="move-field" data-mobile-edit hidden>
-                  <span class="sr-only">Mobile</span>
-                  <input class="move-input" type="tel" data-mobile autocomplete="tel" value="07700 900123" />
-                </label>
-              </div>
-              <button type="button" class="link-btn" data-edit="mobile">Edit</button>
-            </div>
+        <!-- Step 1: moving out date -->
+        <section class="book-card" data-view="date" hidden aria-labelledby="mo-date-title">
+          <div class="book-head">
+            <h2 id="mo-date-title" tabindex="-1">When are you moving out?</h2>
+            <p class="book-lead">Tell us when you're moving out. We'll take care of the rest.</p>
           </div>
-          <p class="move-error" data-error="2" role="alert" hidden></p>
-          <div class="move-actions">
-            <button type="button" class="btn btn-secondary" data-back>Back</button>
-            <button type="button" class="btn btn-primary" data-next>Yes, continue</button>
-          </div>
-        </section>
 
-        <section class="move-step" data-step="3" hidden aria-labelledby="move-q3">
-          <p class="move-kicker">Step 3 of 6</p>
-          <h2 id="move-q3" tabindex="-1">Where should we send your final bill?</h2>
-          <p class="move-lead">3 found for your name. Pick one, or enter a different address.</p>
-          <div class="move-card move-choices" role="radiogroup" aria-label="Forwarding address" data-addr-list>
-            <label class="move-choice">
-              <input type="radio" name="forward-address" value="0" checked />
-              <span>Flat 1/1, 14 Albert Drive, Glasgow, G41 2PE</span>
-            </label>
-            <label class="move-choice">
-              <input type="radio" name="forward-address" value="1" />
-              <span>Flat 2/1, 14 Albert Drive, Glasgow, G41 2PE</span>
-            </label>
-            <label class="move-choice">
-              <input type="radio" name="forward-address" value="2" />
-              <span>Flat 3/1, 14 Albert Drive, Glasgow, G41 2PE</span>
-            </label>
-          </div>
-          <button type="button" class="link-btn" data-manual-address>Enter address manually</button>
-          <div class="move-card move-manual" data-manual-fields hidden>
-            <label class="move-field">Address line
-              <input class="move-input" data-addr-line autocomplete="address-line1" />
-            </label>
-            <label class="move-field">Town
-              <input class="move-input" data-addr-town autocomplete="address-level2" />
-            </label>
-            <label class="move-field">Postcode
-              <input class="move-input" data-addr-post autocomplete="postal-code" />
-            </label>
-            <button type="button" class="link-btn" data-use-list>Use one of the addresses we found</button>
-          </div>
-          <p class="move-error" data-error="3" role="alert" hidden></p>
-          <div class="move-actions">
-            <button type="button" class="btn btn-secondary" data-back>Back</button>
-            <button type="button" class="btn btn-primary" data-next>Continue</button>
-          </div>
-        </section>
-
-        <section class="move-step" data-step="4" hidden aria-labelledby="move-q4">
-          <p class="move-kicker">Step 4 of 6</p>
-          <h2 id="move-q4" tabindex="-1">Do you know who’s moving in?</h2>
-          <p class="move-lead">Optional. It helps us set up their account.</p>
-          <div class="move-split" role="group" aria-label="New occupier">
-            <button type="button" class="move-pick" data-occ="y" aria-pressed="false">Yes</button>
-            <button type="button" class="move-pick is-on" data-occ="n" aria-pressed="true">No, or not sure</button>
-          </div>
-          <div class="move-card move-manual" data-occ-fields hidden>
-            <label class="move-field">Their full name
-              <input class="move-input" data-occ-name autocomplete="name" />
-            </label>
-            <label class="move-field">Email or phone (optional)
-              <input class="move-input" data-occ-contact />
-            </label>
-          </div>
-          <p class="move-error" data-error="4" role="alert" hidden></p>
-          <div class="move-actions">
-            <button type="button" class="btn btn-secondary" data-back>Back</button>
-            <button type="button" class="btn btn-primary" data-next>Continue</button>
-          </div>
-        </section>
-
-        <section class="move-step" data-step="5" hidden aria-labelledby="move-q5">
-          <div data-when="now">
-            <p class="move-kicker">Step 5 of 6</p>
-            <h2 id="move-q5" tabindex="-1">Send your final readings</h2>
-            <p class="move-lead">Read your meter on your moving out date. If you read it on a different day, change the reading date.</p>
-            <div class="move-read-wrap">
-            <div class="move-read">
-              <div class="move-read-main">
-                <div class="move-read-body" data-stored hidden>
-                  <span class="smart-chip"><span class="live-dot" aria-hidden="true"></span><span data-read-tag>Smart meter reading</span></span>
-                  <div class="move-read-copy">
-                    <h3>We already have a reading for this date</h3>
-                    <p data-read-note></p>
-                  </div>
-                  <div class="meter-figures">
-                    <div class="figure">
-                      <span>Day</span>
-                      <strong><b data-read-day></b><em>kWh</em></strong>
-                    </div>
-                    <div class="figure">
-                      <span>Night</span>
-                      <strong><b data-read-night></b><em>kWh</em></strong>
-                    </div>
-                  </div>
-                  <button type="button" class="link-btn on-dark" data-manual-on>Enter a different reading</button>
-                </div>
-
-                <div class="move-read-body" data-manual-card hidden>
-                  <span class="move-read-chip">
-                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 3.3 10l7-7 2.7 2.7-7 7zM9 4.3l2.7 2.7" /></svg>
-                    Your final reading
-                  </span>
-                  <div class="move-read-copy">
-                    <h3>Enter the numbers on your meter</h3>
-                    <p>Read from left to right. Leave out any numbers in red or after a decimal point.</p>
-                  </div>
-                  <div class="move-meter-grid">
-                    <label class="move-field on-dark">Day reading
-                      <span class="move-input-wrap">
-                        <input class="move-input" data-day inputmode="numeric" autocomplete="off" maxlength="6" placeholder="00000" />
-                        <span aria-hidden="true">kWh</span>
-                      </span>
-                    </label>
-                    <label class="move-field on-dark">Night reading
-                      <span class="move-input-wrap">
-                        <input class="move-input" data-night inputmode="numeric" autocomplete="off" maxlength="6" placeholder="00000" />
-                        <span aria-hidden="true">kWh</span>
-                      </span>
-                    </label>
-                  </div>
-                  <div class="move-read-extra">
-                    <label class="move-photo">
-                      <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6.5A1.5 1.5 0 0 1 3.5 5h2l1.2-2h4.6l1.2 2h2A1.5 1.5 0 0 1 16 6.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 13.5z" /><circle cx="9" cy="10" r="2.8" /></svg>
-                      <span>Add a photo <small>(optional)</small></span>
-                      <input type="file" accept="image/*" data-photo />
-                    </label>
-                    <button type="button" class="link-btn on-dark" data-manual-off hidden>Use the stored reading instead</button>
-                  </div>
-                  <p class="move-photo-name" data-photo-name hidden></p>
-                </div>
-              </div>
-
-              <div class="move-read-side">
-                <div class="id-row">
-                  <span class="move-ico" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 18 18"><rect x="1" y="4" width="10" height="9" rx="1" /><path d="M11 7h3l3 3v3h-6z" /><circle cx="4.5" cy="14.5" r="1.5" /><circle cx="13.5" cy="14.5" r="1.5" /></svg>
-                  </span>
-                  <div class="id-copy">
-                    <span>Moving out date</span>
-                    <b data-out-date></b>
-                  </div>
-                </div>
-                <div class="id-row">
-                  <span class="move-ico" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 18 18"><rect x="2.5" y="3" width="13" height="12" rx="2" /><path d="M2.5 7h13M6 1.5v3M12 1.5v3" /></svg>
-                  </span>
-                  <div class="id-copy">
-                    <span>Reading date</span>
-                    <b data-read-date></b>
-                  </div>
-                  <button type="button" class="link-btn" data-open-picker aria-expanded="false" aria-controls="reading-picker">Change</button>
-                </div>
-                <div class="id-row">
-                  <span class="move-ico" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 18 18"><rect x="3" y="2" width="12" height="14" rx="2" /><rect x="5.5" y="4.5" width="7" height="4" rx="1" /><path d="M6 11.5h6M6 13.5h3" /></svg>
-                  </span>
-                  <div class="id-copy">
-                    <span>Meter serial number</span>
-                    <b>22L4399661</b>
-                  </div>
-                </div>
-              </div>
-            </div>
-            </div>
-
-            <div class="move-card move-picker" id="reading-picker" data-picker hidden role="dialog" aria-modal="false" aria-labelledby="picker-title">
-              <h3 id="picker-title">Choose a reading date</h3>
-              <p class="move-lead">Dates where we already have a reading are marked. Pick one to use it, or pick the day you read your meter.</p>
-              <ul class="move-legend">
-                <li><span class="move-dot smart"></span> Smart meter reading</li>
-                <li><span class="move-dot own"></span> Your reading</li>
-                <li><span class="move-move-mark"></span> Moving out date</li>
-              </ul>
+          <div class="mo-date" data-mo-cal="move">
+            <span class="mo-label" id="mo-date-label">Moving out date</span>
+            <button type="button" class="mo-date-btn" data-cal-toggle aria-expanded="false" aria-controls="mo-cal-move" aria-labelledby="mo-date-label mo-date-value">
+              <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="12" rx="2" /><path d="M2.5 7.5h13M6 2v3M12 2v3" /></svg>
+              <span id="mo-date-value" data-cal-value>DD/MM/YYYY</span>
+            </button>
+            <div class="mo-cal" id="mo-cal-move" data-cal-pop hidden>
               <div class="move-cal-head">
-                <button type="button" class="icon-btn" data-pick-prev aria-label="Previous month">
+                <button type="button" class="icon-btn" data-cal-prev aria-label="Previous month">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6" /></svg>
                 </button>
-                <h3 data-pick-title>November 2026</h3>
-                <button type="button" class="icon-btn" data-pick-next aria-label="Next month">
+                <h3 data-cal-title></h3>
+                <button type="button" class="icon-btn" data-cal-next aria-label="Next month">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
                 </button>
               </div>
-              <div class="move-cal" data-pick-cal role="group" aria-label="Reading date"></div>
-              <div class="move-preview" data-pick-preview></div>
-              <div class="move-actions">
-                <button type="button" class="btn btn-primary" data-use-date>Use this date</button>
-                <button type="button" class="btn btn-secondary" data-close-picker>Cancel</button>
-              </div>
+              <div class="move-cal" data-cal-grid role="group" aria-label="Moving out date"></div>
             </div>
           </div>
 
-          <div data-when="later" hidden>
-            <p class="move-kicker">Step 5 of 6</p>
-            <h2 id="move-q5b" tabindex="-1">We’ll remind you on the day</h2>
-            <p class="move-lead">Send your final readings on your moving out date.</p>
-            <div class="move-remind">
-              <div class="move-date-tile" aria-hidden="true">
-                <span data-tile-month>NOV</span>
-                <strong data-tile-day>20</strong>
+          <p class="mo-info" data-mo-date-note hidden>
+            <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" /><path d="M9 8.5v4M9 5.8v.2" /></svg>
+            <span>Use the date you stop being responsible for the energy here, usually the day you move out or your sale completes.</span>
+          </p>
+          <p class="mo-info is-warn" data-mo-far hidden>
+            <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" /><path d="M9 5.5v4.5M9 12.5v.2" /></svg>
+            <span>This date is more than 90 days away, so we can't take your notice online. Please <button type="button" class="link-btn" data-demo="Contact us">contact us</button> to arrange it, or choose an earlier date.</span>
+          </p>
+
+          <div class="book-actions">
+            <button type="button" class="btn btn-primary" data-act="date-next" disabled>Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 2: contact details -->
+        <section class="book-card" data-view="contact" hidden aria-labelledby="mo-contact-title">
+          <div class="book-head">
+            <h2 id="mo-contact-title" tabindex="-1">Confirm your contact details</h2>
+            <p class="book-lead">We'll use these to keep you updated about your moving out notice.</p>
+          </div>
+
+          <div class="mo-fields">
+            <label class="mo-field">
+              Email address
+              <input class="mo-input" type="email" autocomplete="email" spellcheck="false" data-f="email" value="k.bastian@example.com" aria-describedby="mo-err-email" />
+              <span class="mo-error" id="mo-err-email" data-err="email" hidden></span>
+            </label>
+            <label class="mo-field">
+              Mobile number
+              <input class="mo-input" type="tel" autocomplete="tel" data-f="mobile" value="07846 949694" aria-describedby="mo-err-mobile" />
+              <span class="mo-error" id="mo-err-mobile" data-err="mobile" hidden></span>
+            </label>
+            <label class="mo-field">
+              <span>Telephone number <span class="mo-optional">(optional)</span></span>
+              <input class="mo-input" type="tel" autocomplete="tel" placeholder="For example, 01632 960001" data-f="phone" value="01162 109888" aria-describedby="mo-err-phone" />
+              <span class="mo-error" id="mo-err-phone" data-err="phone" hidden></span>
+            </label>
+          </div>
+
+          <div class="book-actions">
+            <button type="button" class="btn btn-secondary" data-act="back">Back</button>
+            <button type="button" class="btn btn-primary" data-act="contact-next">Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 3: forwarding address -->
+        <section class="book-card" data-view="address" hidden aria-labelledby="mo-address-title">
+          <div class="book-head">
+            <h2 id="mo-address-title" tabindex="-1">Forwarding address</h2>
+            <p class="book-lead">In case we are unable to reach you by email, we may need to contact you by post.</p>
+          </div>
+
+          <p class="mo-info is-chip">
+            <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" /><path d="M9 8.5v4M9 5.8v.2" /></svg>
+            <span>This can be a PO Box or an address belonging to family or friends</span>
+          </p>
+
+          <div class="mo-fields is-wide">
+            <label class="mo-field">
+              House number or name
+              <input class="mo-input" type="text" autocomplete="address-line1" placeholder="For example, 42 or Rose Cottage" data-f="house" />
+            </label>
+            <label class="mo-field">
+              Address line 1
+              <input class="mo-input" type="text" autocomplete="address-line2" placeholder="For example, Baker Street" data-f="line1" />
+            </label>
+            <label class="mo-field">
+              <span>Address line 2 <span class="mo-optional">(optional)</span></span>
+              <input class="mo-input" type="text" autocomplete="address-line3" data-f="line2" />
+            </label>
+            <div class="mo-pair">
+              <label class="mo-field">
+                Town or city
+                <input class="mo-input" type="text" autocomplete="address-level2" placeholder="For example, London" data-f="town" />
+              </label>
+              <label class="mo-field">
+                Postcode
+                <input class="mo-input mo-input-post" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" placeholder="For example, NW1 6XE" data-f="post" aria-describedby="mo-err-post" />
+                <span class="mo-error" id="mo-err-post" data-err="post" hidden></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="book-actions">
+            <button type="button" class="btn btn-secondary" data-act="back">Back</button>
+            <button type="button" class="btn btn-primary" data-act="address-next" disabled>Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 4: new occupier -->
+        <section class="book-card" data-view="occupier" hidden aria-labelledby="mo-occ-title">
+          <div class="book-head">
+            <h2 id="mo-occ-title" tabindex="-1">About the new occupier or owner <span class="mo-optional">(optional)</span></h2>
+            <p class="book-lead">If you know who is taking over the energy bills for the property, sharing their details with us can help ensure a smooth handover.</p>
+          </div>
+
+          <div class="mo-fields is-wide">
+            <label class="mo-field">
+              Name
+              <input class="mo-input" type="text" autocomplete="off" placeholder="For example, John Smith" data-f="occ-name" />
+            </label>
+            <label class="mo-field">
+              Email address
+              <input class="mo-input" type="email" autocomplete="off" spellcheck="false" placeholder="name@example.com" data-f="occ-email" aria-describedby="mo-err-occ-email" />
+              <span class="mo-error" id="mo-err-occ-email" data-err="occ-email" hidden></span>
+            </label>
+            <div class="mo-pair">
+              <label class="mo-field">
+                Mobile number
+                <input class="mo-input" type="tel" autocomplete="off" placeholder="For example, 07700 900123" data-f="occ-mobile" />
+              </label>
+              <label class="mo-field">
+                Telephone number
+                <input class="mo-input" type="tel" autocomplete="off" placeholder="For example, 01632 960001" data-f="occ-phone" />
+              </label>
+            </div>
+          </div>
+
+          <div class="book-actions">
+            <button type="button" class="btn btn-secondary" data-act="back">Back</button>
+            <button type="button" class="btn btn-primary" data-act="occupier-next">Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 5, future date: reminder -->
+        <section class="book-card" data-view="reminder" hidden aria-labelledby="mo-remind-title">
+          <div class="book-head">
+            <h2 id="mo-remind-title" tabindex="-1">Don't forget your final meter readings</h2>
+            <p class="book-lead">On <b data-out="date"></b> you'll need to submit your final meter readings online.<br />If possible, take clear photos of the readings for your records. We'll email you when your final bill is ready.</p>
+            <button type="button" class="link-btn mo-guide-link" data-mo-guide-open>Important guidance on meter photo</button>
+          </div>
+          <div class="book-actions">
+            <button type="button" class="btn btn-secondary" data-act="back">Back</button>
+            <button type="button" class="btn btn-primary" data-act="reminder-next">Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 5, today or a past date: final meter readings -->
+        <section class="book-card mo-rd" data-view="readings" hidden aria-labelledby="mo-read-title">
+          <div class="book-head">
+            <h2 id="mo-read-title" tabindex="-1">We need meter readings from <span data-out="meter-count">3</span> of your meters</h2>
+            <p class="book-lead">Meter readings are required to issue an accurate final bill.</p>
+          </div>
+
+          <div class="mo-rd-meter">
+            <span class="mo-rd-fuel" data-mo-fuel-ico aria-hidden="true"></span>
+            <h3 data-out="meter-title"></h3>
+          </div>
+
+          <div class="mo-rd-date" data-mo-cal="read">
+            <span class="book-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 18 18"><rect x="2.5" y="3.5" width="13" height="12" rx="2" /><path d="M2.5 7.5h13M6 2v3M12 2v3" /></svg></span>
+            <p><span id="mo-read-date-label">Date you read your meters</span><b data-cal-value></b></p>
+            <button type="button" class="btn btn-secondary btn-sm" data-cal-toggle aria-expanded="false" aria-controls="mo-cal-read" aria-label="Change the date you read your meters">Change</button>
+            <div class="mo-cal" id="mo-cal-read" data-cal-pop hidden>
+              <div class="move-cal-head">
+                <button type="button" class="icon-btn" data-cal-prev aria-label="Previous month">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6" /></svg>
+                </button>
+                <h3 data-cal-title></h3>
+                <button type="button" class="icon-btn" data-cal-next aria-label="Next month">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                </button>
               </div>
+              <div class="move-cal" data-cal-grid role="group" aria-label="Date you read your meters"></div>
+              <p class="mo-rd-cal-hint">Choose a day from a week before your moving out date up to today.</p>
+            </div>
+          </div>
+
+          <ol class="mo-rd-tabs" data-mo-meters aria-label="Your meters"></ol>
+
+          <div class="mo-rd-fields" data-mo-enter></div>
+
+          <div class="book-actions">
+            <button type="button" class="btn btn-secondary" data-act="back">Back</button>
+            <button type="button" class="btn btn-primary" data-act="reading-next" disabled>Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 6: review and submit -->
+        <section class="book-card" data-view="review" hidden aria-labelledby="mo-review-title">
+          <div class="book-head">
+            <h2 id="mo-review-title" tabindex="-1">Review and submit</h2>
+            <p class="book-lead">Check everything is right before you send your notice. You can change anything that isn't.</p>
+          </div>
+
+          <div class="mo-rv">
+            <section class="mo-rv-group" aria-labelledby="mo-rv-date">
+              <div class="mo-rv-head">
+                <h3 id="mo-rv-date">
+                  <span class="mo-rv-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 18 18"><rect x="2.5" y="3.5" width="13" height="12" rx="2" /><path d="M2.5 7.5h13M6 2v3M12 2v3" /></svg></span>
+                  Moving out date
+                </h3>
+                <button type="button" class="btn btn-secondary btn-sm" data-act="goto-date" aria-label="Change moving out date">Change</button>
+              </div>
+              <p class="mo-rv-value" data-out="date"></p>
+            </section>
+
+            <section class="mo-rv-group" aria-labelledby="mo-rv-contact">
+              <div class="mo-rv-head">
+                <h3 id="mo-rv-contact">
+                  <span class="mo-rv-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 18 18"><rect x="2.5" y="2.5" width="13" height="13" rx="2" /><circle cx="9" cy="7.5" r="2" /><path d="M5.5 13a3.5 3.5 0 0 1 7 0" /></svg></span>
+                  Contact details
+                </h3>
+                <button type="button" class="btn btn-secondary btn-sm" data-act="goto-contact" aria-label="Change contact details">Change</button>
+              </div>
+              <dl class="mo-rv-list">
+                <div><dt>Email address</dt><dd data-out="email"></dd></div>
+                <div><dt>Mobile number</dt><dd data-out="mobile"></dd></div>
+                <div><dt>Telephone number</dt><dd data-out="phone"></dd></div>
+              </dl>
+            </section>
+
+            <section class="mo-rv-group" aria-labelledby="mo-rv-address">
+              <div class="mo-rv-head">
+                <h3 id="mo-rv-address">
+                  <span class="mo-rv-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 18 18"><path d="M2.5 8 9 2.5 15.5 8v7.5h-13z" /><path d="M7 15.5v-4h4v4" /></svg></span>
+                  Forwarding address
+                </h3>
+                <button type="button" class="btn btn-secondary btn-sm" data-act="goto-address" aria-label="Change forwarding address">Change</button>
+              </div>
+              <p class="mo-rv-value" data-out="address"></p>
+            </section>
+
+            <section class="mo-rv-group" data-mo-rv-occ aria-labelledby="mo-rv-occ">
+              <div class="mo-rv-head">
+                <h3 id="mo-rv-occ">
+                  <span class="mo-rv-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 18 18"><circle cx="9" cy="6" r="3.25" /><path d="M3 16a6 6 0 0 1 12 0" /></svg></span>
+                  New owner or occupier
+                </h3>
+                <button type="button" class="btn btn-secondary btn-sm" data-act="goto-occupier" aria-label="Change new owner or occupier details">Change</button>
+              </div>
+              <dl class="mo-rv-list">
+                <div><dt>Name</dt><dd data-out="occ-name"></dd></div>
+                <div><dt>Email address</dt><dd data-out="occ-email"></dd></div>
+                <div><dt>Mobile number</dt><dd data-out="occ-mobile"></dd></div>
+                <div><dt>Telephone number</dt><dd data-out="occ-phone"></dd></div>
+              </dl>
+            </section>
+
+            <section class="mo-rv-group" aria-labelledby="mo-rv-read">
+              <div class="mo-rv-head">
+                <h3 id="mo-rv-read">
+                  <span class="mo-rv-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 18 18"><path d="M2.5 13.5a6.5 6.5 0 0 1 13 0" /><path d="M9 13.5 11.75 8.5" /></svg></span>
+                  Final meter readings
+                </h3>
+                <button type="button" class="btn btn-secondary btn-sm" data-act="goto-readings" data-mo-rv-read aria-label="Change final meter readings">Change</button>
+              </div>
+              <dl class="mo-rv-list" data-mo-rv-reads></dl>
+              <p class="mo-rv-value is-note" data-mo-rv-remind>You'll send your final meter readings on <b data-out="date"></b>, because your moving out date is still to come.</p>
+            </section>
+          </div>
+
+          <p class="mo-rv-confirm">
+            <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3.5" width="14" height="11" rx="2" /><path d="m2.5 4.5 6.5 5 6.5-5" /></svg>
+            <span>We'll keep you updated about your notice at <b data-out="email"></b></span>
+          </p>
+
+          <div class="book-actions">
+            <button type="button" class="btn btn-secondary" data-act="back">Back</button>
+            <button type="button" class="btn btn-primary" data-act="submit">Submit moving out notice</button>
+          </div>
+        </section>
+
+        <!-- Notice already submitted -->
+        <section class="book-card" data-view="notice" hidden aria-labelledby="mo-nt-moving">
+          <div class="mo-notice">
+            <h2 class="book-group-title is-lg" id="mo-nt-moving" tabindex="-1">
+              <span class="book-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 18 18"><path d="M2 8l7-6 7 6v8H2z" /><path d="M7 16v-4h4v4" /></svg></span>
+              Moving details
+            </h2>
+            <dl class="mo-facts is-grid is-notice">
+              <div><dt>Moving out date</dt><dd data-out="date"></dd></div>
+              <div><dt>Forwarding address</dt><dd data-out="address"></dd></div>
+              <div><dt>Email address</dt><dd data-out="email"></dd></div>
+            </dl>
+          </div>
+          <div class="mo-notice">
+            <h2 class="book-group-title is-lg">
+              <span class="book-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 18 18"><path d="M2 14a7 7 0 0 1 14 0" /><line x1="9" y1="14" x2="12" y2="8" /></svg></span>
+              Final meter readings
+            </h2>
+            <div class="mo-remind is-plain" data-mo-nt-remind>
+              <h3>Don't forget your final meter readings</h3>
+              <p>On <b data-out="date"></b> submit your final meter readings online. If possible, take clear photos of the readings for your records. We'll email you when your final bill is ready.</p>
+              <button type="button" class="link-btn mo-guide-link" data-mo-guide-open>Important guidance on meter photo</button>
+            </div>
+            <div class="mo-read-sum" data-mo-nt-read></div>
+          </div>
+          <div class="book-actions">
+            <button type="button" class="btn btn-secondary" data-mo-cancel>
+              <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M7 5V3h4v2M5 5l1 10h6l1-10" /></svg>
+              Cancel notice
+            </button>
+            <button type="button" class="btn btn-primary" data-act="start-edit">
+              <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 2.5l3 3L6 15H3v-3z" /></svg>
+              Edit notice
+            </button>
+          </div>
+        </section>
+
+        <!-- Edit a submitted notice -->
+        <section class="book-card" data-view="edit" hidden aria-labelledby="mo-edit-title">
+          <div class="book-head">
+            <h2 id="mo-edit-title" tabindex="-1">Edit moving out details</h2>
+            <p class="book-lead">Review and update your submitted information</p>
+          </div>
+
+          <div class="mo-edit-row">
+            <span class="mo-label" id="mo-edit-date-label">Moving out date</span>
+            <p class="mo-edit-value" data-mo-edit-date-view>
+              <span data-out="date"></span>
+              <button type="button" class="btn btn-secondary btn-sm" data-act="edit-date" aria-label="Change moving out date">Change</button>
+            </p>
+            <div class="mo-date" data-mo-cal="edit" hidden>
+              <button type="button" class="mo-date-btn" data-cal-toggle aria-expanded="false" aria-controls="mo-cal-edit" aria-labelledby="mo-edit-date-label mo-edit-date-value">
+                <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="12" rx="2" /><path d="M2.5 7.5h13M6 2v3M12 2v3" /></svg>
+                <span id="mo-edit-date-value" data-cal-value>DD/MM/YYYY</span>
+              </button>
+              <div class="mo-cal" id="mo-cal-edit" data-cal-pop hidden>
+                <div class="move-cal-head">
+                  <button type="button" class="icon-btn" data-cal-prev aria-label="Previous month">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6" /></svg>
+                  </button>
+                  <h3 data-cal-title></h3>
+                  <button type="button" class="icon-btn" data-cal-next aria-label="Next month">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                  </button>
+                </div>
+                <div class="move-cal" data-cal-grid role="group" aria-label="Moving out date"></div>
+              </div>
+            </div>
+            <p class="mo-info">
+              <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" /><path d="M9 8.5v4M9 5.8v.2" /></svg>
+              <span data-mo-edit-note>Editing your moving out date might require you to submit new meter readings</span>
+            </p>
+            <p class="mo-info is-warn" data-mo-far hidden>
+              <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" /><path d="M9 5.5v4.5M9 12.5v.2" /></svg>
+              <span>This date is more than 90 days away, so we can't take your notice online. Please <button type="button" class="link-btn" data-demo="Contact us">contact us</button> to arrange it, or choose an earlier date.</span>
+            </p>
+          </div>
+
+          <div class="mo-edit-row">
+            <span class="mo-label" id="mo-edit-addr-label">Forwarding address</span>
+            <p class="mo-edit-value" data-mo-edit-addr-view>
+              <span data-out="address"></span>
+              <button type="button" class="btn btn-secondary btn-sm" data-act="edit-address" aria-label="Change forwarding address">Change</button>
+            </p>
+            <input class="mo-input is-wide" type="text" autocomplete="street-address" data-f="edit-address" aria-labelledby="mo-edit-addr-label" hidden />
+          </div>
+
+          <div class="mo-callout">
+            <b>Updating new owner or occupier details?</b>
+            <span>Please <button type="button" class="link-btn" data-demo="Contact us">contact us</button> to edit the new owner or occupier details</span>
+          </div>
+
+          <div class="book-actions">
+            <button type="button" class="btn btn-secondary" data-act="edit-cancel">Cancel</button>
+            <button type="button" class="btn btn-primary" data-act="edit-next" disabled>Continue</button>
+          </div>
+        </section>
+
+        <!-- Outcome -->
+        <section class="mo-done" data-view="done" hidden aria-labelledby="mo-done-title">
+          <div class="mo-done-hero">
+            <span class="book-badge is-ok" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m7.5 12.5 3 3 6-6.5" /></svg></span>
+            <h2 id="mo-done-title" tabindex="-1" data-mo-done-title>We've got your moving out notice</h2>
+            <p>We'll keep you updated at <b data-out="email"></b></p>
+          </div>
+
+          <div class="mo-done-remind" data-mo-done-remind>
+            <span class="mo-rv-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 18 18"><path d="M2.5 13.5a6.5 6.5 0 0 1 13 0" /><path d="M9 13.5 11.75 8.5" /></svg></span>
+            <div>
+              <h3>Don't forget your final meter readings</h3>
+              <p>On <b data-out="date"></b> submit your final meter readings online. If possible, take clear photos of the readings for your records. We'll email you when your final bill is ready.</p>
+            </div>
+          </div>
+
+          <section class="mo-done-sec" aria-labelledby="mo-done-sum">
+            <h3 id="mo-done-sum">Your notice</h3>
+            <dl class="mo-done-list mo-done-sum">
+              <div><dt>Moving out date</dt><dd data-out="date"></dd></div>
+              <div><dt>Forwarding address</dt><dd data-out="address"></dd></div>
+              <div><dt>Final meter readings</dt><dd data-out="read-status"></dd></div>
+            </dl>
+          </section>
+
+          <section class="mo-done-sec" aria-labelledby="mo-done-next">
+            <h3 id="mo-done-next">What happens next</h3>
+            <ol class="mo-done-list mo-done-steps">
+              <li data-mo-done-bill>
+                <span class="mo-rv-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 18 18"><path d="M4.5 2.5h6l3 3v10h-9z" /><path d="M10.5 2.5v3h3M7 9.5h4M7 12.5h4" /></svg></span>
+                <div>
+                  <b>We'll prepare your final bill</b>
+                  <span>Your final bill will be ready in around 6 weeks. We'll notify you by email when it's available.</span>
+                </div>
+              </li>
+              <li>
+                <span class="mo-rv-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" /><path d="M10.9 6.4a1.9 1.9 0 0 0-3.2 1.4v4.4M6.5 10h3.4M6.5 12.2h5" /></svg></span>
+                <div>
+                  <b>Refunds or payments</b>
+                  <span>If your account is in credit, we'll refund it within 10 working days. If a payment is due, you can make it online.</span>
+                  <a href="bills.html">Make a payment<svg class="icon" viewBox="0 0 10 16" aria-hidden="true"><polyline points="2,2 8,8 2,14" /></svg></a>
+                </div>
+              </li>
+              <li>
+                <span class="mo-rv-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 18 18"><rect x="3.5" y="8" width="11" height="7.5" rx="2" /><path d="M6 8V5.8a3 3 0 0 1 6 0V8" /></svg></span>
+                <div>
+                  <b>Your account will be closed</b>
+                  <span>Once the final balance is settled, your account for this property will be closed.</span>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="mo-promo" aria-labelledby="mo-promo-title">
+            <h3 id="mo-promo-title">Moving to a new home?</h3>
+            <p>Sign up at your new address and we'll waive your exit fees - that's <b>£100 in savings</b></p>
+            <div class="mo-promo-row">
               <div>
-                <p class="move-remind-date" data-remind-date></p>
-                <p class="move-lead">Day and night readings · MSN 22L4399661</p>
+                <p class="mo-promo-k">Continue to benefit from</p>
+                <ul class="mo-ticks">
+                  <li>Cheap prices</li>
+                  <li>Trusted service</li>
+                  <li>Seamless account management</li>
+                </ul>
               </div>
+              <p class="mo-trust">
+                <b><span aria-hidden="true">★</span> Trustpilot</b>
+                <span class="mo-stars" role="img" aria-label="Rated 4.8 out of 5"><span></span><span></span><span></span><span></span><span class="is-part"></span></span>
+                <small>TrustScore 4.8 | 456 reviews</small>
+              </p>
             </div>
-            <button type="button" class="btn btn-secondary" data-calendar>Add to calendar</button>
-          </div>
+            <a class="btn btn-primary" href="site.html#quote">Quote my new home</a>
+          </section>
 
-          <p class="move-error" data-error="5" role="alert" hidden></p>
-          <div class="move-actions">
-            <button type="button" class="btn btn-secondary" data-back>Back</button>
-            <button type="button" class="btn btn-primary" data-next>Continue</button>
-          </div>
-        </section>
-
-        <section class="move-step" data-step="6" hidden aria-labelledby="move-q6">
-          <p class="move-kicker">Step 6 of 6</p>
-          <h2 id="move-q6" tabindex="-1">Check and submit</h2>
-          <div class="move-card move-rows">
-            <div class="move-row">
-              <div><span class="move-label">Moving out date</span><span data-sum-date></span></div>
-              <button type="button" class="link-btn" data-goto="1">Change</button>
-            </div>
-            <div class="move-row">
-              <div><span class="move-label">Contact</span><span data-sum-contact></span></div>
-              <button type="button" class="link-btn" data-goto="2">Change</button>
-            </div>
-            <div class="move-row">
-              <div><span class="move-label">Final bill address</span><span data-sum-address></span></div>
-              <button type="button" class="link-btn" data-goto="3">Change</button>
-            </div>
-            <div class="move-row">
-              <div><span class="move-label">New occupier</span><span data-sum-occ></span></div>
-              <button type="button" class="link-btn" data-goto="4">Change</button>
-            </div>
-            <div class="move-row">
-              <div><span class="move-label">Final readings</span><span data-sum-read></span></div>
-              <button type="button" class="link-btn" data-goto="5">Change</button>
-            </div>
-          </div>
-          <div class="move-actions">
-            <button type="button" class="btn btn-secondary" data-back>Back</button>
-            <button type="button" class="btn btn-primary" data-next>Submit notice</button>
-          </div>
-        </section>
-
-        <section class="move-step" data-step="7" hidden aria-labelledby="move-done">
-          <h2 id="move-done" tabindex="-1">You’re all set</h2>
-          <p class="move-lead">We’ve emailed <span data-done-email>k.bastian@example.com</span>.</p>
-          <ol class="move-timeline">
-            <li>
-              <span class="move-label">Notice received</span>
-              <strong>Today</strong>
-            </li>
-            <li>
-              <span class="move-label">Send final readings</span>
-              <strong data-done-read></strong>
-            </li>
-            <li>
-              <span class="move-label">Final bill</span>
-              <strong>After your readings</strong>
-            </li>
-          </ol>
-          <div class="move-actions">
-            <a class="btn btn-primary" href="portal.html">Back to home</a>
-          </div>
+          <a class="btn btn-secondary mo-done-home" href="portal.html">
+            <svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 9H3M7.5 4.5 3 9l4.5 4.5" /></svg>
+            Return home
+          </a>
         </section>
       </main>
     </div>
@@ -579,6 +731,6 @@
     </div>
 
     <div class="toast" role="status" aria-live="polite" data-toast></div>
-    <script src="js/app.js?v=76"></script>
+    <script src="js/app.js?v=84"></script>
   </body>
 </html>

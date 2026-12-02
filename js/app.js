@@ -1598,448 +1598,996 @@
     paint();
   }
 
+  /* ---------- Moving out (change of tenancy) ---------- */
+
+  const MOVE_KEY = "he-move-notice";
+  const MOVE_SCENARIO = "he-move-scenario";
+  const MOVE_MAX_DAYS = 90;
+  const MOVE_PAST_DAYS = 28;
+  const MOVE_METERS = [
+    { id: "22L4395847", fuel: "Electricity", point: "1200085549032", unit: "kWh", registers: [{ key: "single", label: "Reading", prev: 7365 }] },
+    {
+      id: "E19P102938",
+      fuel: "Electricity",
+      point: "1200085549032",
+      unit: "kWh",
+      registers: [
+        { key: "day", label: "DY-Day reading", prev: 67301 },
+        { key: "night", label: "NT-Night reading", prev: 234412 },
+      ],
+    },
+    { id: "K18A765432", fuel: "Gas", point: "7654321098", unit: "m³", registers: [{ key: "single", label: "Reading", prev: 47210 }] },
+  ];
+  const MOVE_ICON = {
+    Electricity: '<svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M10.2 1.2 3.4 10.2h4.2L7.2 16.8l7.4-9.6H10z" /></svg>',
+    Gas: '<svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 16.2c2.6-1.6 4.2-4 4.2-6.6 0-2.2-1.1-3.6-2.2-5.1-.3 1.8-1.2 2.6-2 2.6.2-2.2-.6-4-2.2-5.6-.2 2.6-.8 4.1-2.2 5.5C3.4 8.4 2.6 9.8 2.6 11.4c0 3 2.6 4.8 6.4 4.8z" /></svg>',
+    ok: '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m7.5 12.5 3 3 6-6.5" /></svg>',
+    alert: '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 16.5v.5" /></svg>',
+  };
+
+  function moveDay(date) {
+    const d = new Date(date);
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+  function moveToday() {
+    return moveDay(new Date());
+  }
+  function moveAddDays(date, n) {
+    const d = moveDay(date);
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+  function moveIso(date) {
+    const p = (n) => String(n).padStart(2, "0");
+    return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
+  }
+  function moveParse(iso) {
+    const [y, m, d] = String(iso).split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function moveOrdinal(date) {
+    const n = date.getDate();
+    const suffix = n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2 && n !== 12 ? "nd" : n % 10 === 3 && n !== 13 ? "rd" : "th";
+    return `${n}${suffix} ${date.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}`;
+  }
+  function moveSlash(date) {
+    return date.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
+  }
+  function moveIsNow(iso) {
+    return moveParse(iso) <= moveToday();
+  }
+  function moveLoad() {
+    try {
+      return JSON.parse(sessionStorage.getItem(MOVE_KEY));
+    } catch {
+      return null;
+    }
+  }
+  function moveSave(notice) {
+    sessionStorage.setItem(MOVE_KEY, JSON.stringify(notice));
+    window.dispatchEvent(new Event("he-move-change"));
+  }
+  function moveClear() {
+    sessionStorage.removeItem(MOVE_KEY);
+    window.dispatchEvent(new Event("he-move-change"));
+  }
+  function moveScenario() {
+    return sessionStorage.getItem(MOVE_SCENARIO) === "fail" ? "fail" : "ok";
+  }
+  function moveSample(kind) {
+    const now = kind === "now";
+    const date = moveAddDays(moveToday(), now ? -2 : 16);
+    const readings = now
+      ? Object.fromEntries(
+          MOVE_METERS.map((m) => [
+            m.id,
+            { date: moveIso(date), values: Object.fromEntries(m.registers.map((r) => [r.key, String(r.prev + 214)])) },
+          ])
+        )
+      : null;
+    return {
+      date: moveIso(date),
+      email: "k.bastian@example.com",
+      mobile: "07846 949694",
+      phone: "01162 109888",
+      address: "42 Baker Street, London, NW1 6XE",
+      occupier: { name: "John Smith", email: "john.smith@example.com", mobile: "07700 900456", phone: "" },
+      readings,
+    };
+  }
+  function moveFill(scope, data) {
+    $$("[data-out]", scope).forEach((el) => {
+      if (el.dataset.out in data) el.textContent = data[el.dataset.out];
+    });
+  }
+  function reviewReadingsHtml(readings) {
+    const meters = MOVE_METERS.filter((m) => readings[m.id]);
+    const read = meters.length ? `<div><dt>Date you read your meters</dt><dd>${moveOrdinal(moveParse(readings[meters[0].id].date))}</dd></div>` : "";
+    return (
+      read +
+      meters
+        .map((m) => {
+          const values = readings[m.id].values;
+          const regs = m.registers
+            .map((r) => {
+              const n = Number(String(values[r.key] || "").replace(/\D/g, "")).toLocaleString("en-GB");
+              const label = m.registers.length > 1 ? `<span>${r.key === "day" ? "Day" : "Night"}</span>` : "";
+              return `<span class="mo-rv-reg">${label}<b>${n}</b> ${m.unit}</span>`;
+            })
+            .join("");
+          return `<div class="mo-rv-meter">
+            <span class="fuel-tile" aria-hidden="true">${MOVE_ICON[m.fuel]}</span>
+            <dt>${m.fuel}<small>${m.id}</small></dt>
+            <dd>${regs}</dd>
+          </div>`;
+        })
+        .join("")
+    );
+  }
+  function moveReadingsHtml(readings) {
+    return ["Electricity", "Gas"]
+      .map((fuel) => {
+        const meters = MOVE_METERS.filter((m) => m.fuel === fuel && readings && readings[m.id]);
+        if (!meters.length) return "";
+        const cards = meters
+          .map((m) => {
+            const values = readings[m.id].values;
+            const regs = m.registers
+              .map((r) => `<div><dt>${r.label}</dt><dd>${String(values[r.key] || "").replace(/\D/g, "")}</dd></div>`)
+              .join("");
+            return `<div class="mo-mcard">
+              <p class="mo-mcard-head"><b>Meter serial number: ${m.id}</b><span>${fuel === "Gas" ? "MPRN" : "MPAN"}: ${m.point}</span></p>
+              <dl class="mo-mcard-body">${regs}</dl>
+            </div>`;
+          })
+          .join("");
+        return `<h4 class="mo-fuel">${MOVE_ICON[fuel]}${fuel}</h4><div class="mo-mcards">${cards}</div>`;
+      })
+      .join("");
+  }
+
+  function moveModal({ tone, title, text, actions }) {
+    let dlg = $("[data-mo-modal]");
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.className = "book-modal";
+      dlg.setAttribute("data-mo-modal", "");
+      dlg.setAttribute("aria-labelledby", "mo-modal-title");
+      dlg.setAttribute("aria-describedby", "mo-modal-text");
+      dlg.innerHTML = `
+        <span class="book-badge" data-mo-modal-badge aria-hidden="true"></span>
+        <h2 id="mo-modal-title" data-mo-modal-title></h2>
+        <p id="mo-modal-text" data-mo-modal-text></p>
+        <div class="book-actions is-fill" data-mo-modal-actions></div>`;
+      document.body.append(dlg);
+      dlg.addEventListener("click", (e) => {
+        if (e.target === dlg) dlg.close();
+      });
+      dlg.addEventListener("close", () => {
+        if (dlg.opener && dlg.opener.isConnected) dlg.opener.focus();
+      });
+    }
+    dlg.opener = document.activeElement;
+    const badge = $("[data-mo-modal-badge]", dlg);
+    badge.className = `book-badge ${tone === "alert" ? "is-alert" : "is-info"}`;
+    badge.innerHTML = MOVE_ICON.alert;
+    $("[data-mo-modal-title]", dlg).textContent = title;
+    $("[data-mo-modal-text]", dlg).innerHTML = text;
+    const row = $("[data-mo-modal-actions]", dlg);
+    row.replaceChildren(
+      ...actions.map(([label, kind, run]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `btn btn-${kind}`;
+        btn.textContent = label;
+        btn.addEventListener("click", () => {
+          dlg.close();
+          if (run) run();
+        });
+        return btn;
+      })
+    );
+    dlg.showModal();
+    const primary = $(".btn-primary", row);
+    if (primary) primary.focus();
+  }
+
+  function moveGuide(opener) {
+    let dlg = $("[data-mo-guide]");
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.className = "book-modal mo-guide";
+      dlg.setAttribute("data-mo-guide", "");
+      dlg.setAttribute("aria-labelledby", "mo-guide-title");
+      dlg.innerHTML = `
+        <h2 id="mo-guide-title">Important guidance on meter photo</h2>
+        <button type="button" class="icon-btn mo-guide-close" data-mo-guide-close aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+        <div class="mo-tabs" role="tablist" aria-label="Meter type">
+          <button type="button" role="tab" id="mo-tab-elec" aria-controls="mo-panel-elec" aria-selected="true">Electricity</button>
+          <button type="button" role="tab" id="mo-tab-gas" aria-controls="mo-panel-gas" aria-selected="false" tabindex="-1">Gas</button>
+        </div>
+        <div class="mo-guide-panel" role="tabpanel" id="mo-panel-elec" aria-labelledby="mo-tab-elec">
+          <img src="assets/img/meter-photo-electricity.webp" width="240" height="300" alt="A phone photo showing the whole electricity meter, with the meter serial number marked." />
+          <p class="mo-guide-tip">Include the full face of meter and its serial number for your electricity meter.</p>
+        </div>
+        <div class="mo-guide-panel" role="tabpanel" id="mo-panel-gas" aria-labelledby="mo-tab-gas" hidden>
+          <img src="assets/img/meter-photo-gas.webp" width="240" height="412" alt="A phone photo showing the whole gas meter, with the meter serial number and the yellow sticker marked." />
+          <p class="mo-guide-tip">Include the full face of meter, its serial number, and the yellow sticker (if there is one) for the gas meter.</p>
+        </div>`;
+      document.body.append(dlg);
+      const tabs = $$('[role="tab"]', dlg);
+      const select = (tab, focus) => {
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.setAttribute("aria-selected", String(on));
+          t.tabIndex = on ? 0 : -1;
+          $(`#${t.getAttribute("aria-controls")}`, dlg).hidden = !on;
+        });
+        if (focus) tab.focus();
+      };
+      dlg.selectTab = (fuel) => select(tabs[fuel === "Gas" ? 1 : 0], false);
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => select(tab, false));
+        tab.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          select(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
+        });
+      });
+      dlg.addEventListener("click", (e) => {
+        if (e.target === dlg || e.target.closest("[data-mo-guide-close]")) dlg.close();
+      });
+      dlg.addEventListener("close", () => {
+        if (dlg.opener && dlg.opener.isConnected) dlg.opener.focus();
+      });
+    }
+    dlg.opener = opener;
+    dlg.selectTab(opener.dataset.moGuideOpen);
+    dlg.showModal();
+    $('[role="tab"][aria-selected="true"]', dlg).focus();
+  }
+
+  function initMoveShared() {
+    const panel = $("[data-proto-panel]");
+    if (panel) {
+      const controls = document.createElement("div");
+      controls.className = "proto-group";
+      controls.innerHTML = `
+        <p class="proto-note">Moving out notice</p>
+        <div class="proto-choices" role="radiogroup" aria-label="Updating a moving out notice">
+          <button type="button" role="radio" data-mo-scenario="ok" aria-checked="false">Everything works</button>
+          <button type="button" role="radio" data-mo-scenario="fail" aria-checked="false">Updating the notice fails</button>
+        </div>
+        <button type="button" class="link-btn" data-mo-sample="later">Add a notice for a future date</button>
+        <button type="button" class="link-btn" data-mo-sample="now">Add a notice with readings sent</button>
+        <button type="button" class="link-btn" data-mo-reset>Clear the moving out notice</button>`;
+      panel.append(controls);
+    }
+    const paintScenario = () =>
+      $$("[data-mo-scenario]").forEach((btn) => btn.setAttribute("aria-checked", String(btn.dataset.moScenario === moveScenario())));
+    paintScenario();
+
+    document.addEventListener("click", (e) => {
+      const guide = e.target.closest("[data-mo-guide-open]");
+      if (guide) {
+        moveGuide(guide);
+        return;
+      }
+      if (e.target.closest("[data-mo-cancel]")) {
+        moveModal({
+          tone: "info",
+          title: "Cancel your moving out notice?",
+          text: "We'll keep supplying this property and your account will stay open.",
+          actions: [
+            ["Keep notice", "secondary"],
+            [
+              "Cancel notice",
+              "primary",
+              () => {
+                moveClear();
+                toast("Your moving out notice has been cancelled");
+              },
+            ],
+          ],
+        });
+        return;
+      }
+      const scenario = e.target.closest("[data-mo-scenario]");
+      if (scenario) {
+        sessionStorage.setItem(MOVE_SCENARIO, scenario.dataset.moScenario);
+        paintScenario();
+        return;
+      }
+      const sample = e.target.closest("[data-mo-sample]");
+      if (sample) {
+        moveSave(moveSample(sample.dataset.moSample));
+        toast("Sample moving out notice added");
+        return;
+      }
+      if (e.target.closest("[data-mo-reset]")) {
+        moveClear();
+        toast("Moving out notice cleared");
+      }
+    });
+
+    const card = $("[data-mo-home]");
+    if (!card) return;
+    const paintCard = () => {
+      const notice = moveLoad();
+      card.hidden = !notice;
+      if (!notice) return;
+      const sent = Boolean(notice.readings);
+      moveFill(card, { date: moveOrdinal(moveParse(notice.date)) });
+      $("[data-mo-home-read]", card).classList.toggle("is-done", sent);
+      $$("[data-mo-home-later]", card).forEach((el) => (el.hidden = sent));
+      $("[data-mo-home-sent]", card).hidden = !sent;
+    };
+    window.addEventListener("he-move-change", paintCard);
+    paintCard();
+  }
+
   function initMovingOut() {
     const root = $("[data-moving]");
     if (!root) return;
 
-    const ADDRESSES = [
-      "Flat 1/1, 14 Albert Drive, Glasgow, G41 2PE",
-      "Flat 2/1, 14 Albert Drive, Glasgow, G41 2PE",
-      "Flat 3/1, 14 Albert Drive, Glasgow, G41 2PE",
-    ];
+    const today = moveToday();
+    const STEPS = {
+      date: [1, "Moving out date"],
+      contact: [2, "Contact details"],
+      address: [3, "Forwarding address"],
+      occupier: [4, "New occupier"],
+      reminder: [5, "Final meter readings"],
+      readings: [5, "Final meter readings"],
+      review: [6, "Review and submit"],
+    };
     const WEEK = ["M", "T", "W", "T", "F", "S", "S"];
-    const today = startOfDay(new Date());
-    const params = new URLSearchParams(location.search);
-    const asked = params.get("scenario") === "later" ? "later" : "now";
+    const views = $$("[data-view]", root);
+    const field = (key) => $(`[data-f="${key}"]`, root);
+    const value = (key) => field(key).value.trim();
 
     const state = {
-      step: 1,
-      moveDate: asked === "later" ? addDays(today, 16) : addDays(today, -2),
-      readDate: asked === "later" ? addDays(today, 16) : addDays(today, -2),
-      calMonth: startOfMonth(asked === "later" ? addDays(today, 16) : addDays(today, -2)),
-      pickMonth: startOfMonth(today),
-      pending: asked === "later" ? today : addDays(today, -2),
-      pickerOpen: false,
-      manual: false,
-      photoName: "",
-      addrMode: "list",
-      booted: false,
+      mode: "new",
+      view: "date",
+      draft: blankDraft(),
+      original: null,
+      meter: 0,
+      reached: 0,
+      readDate: null,
+      returnTo: null,
+      editDate: false,
+      editAddress: false,
     };
 
-    function startOfDay(date) {
-      const d = new Date(date);
-      d.setHours(0, 0, 0, 0);
-      return d;
+    function blankDraft() {
+      return { date: null, email: "", mobile: "", phone: "", address: "", occupier: { name: "", email: "", mobile: "", phone: "" }, readings: null };
     }
     function startOfMonth(date) {
       return new Date(date.getFullYear(), date.getMonth(), 1);
-    }
-    function addDays(date, n) {
-      const d = startOfDay(date);
-      d.setDate(d.getDate() + n);
-      return d;
     }
     function addMonths(date, n) {
       return new Date(date.getFullYear(), date.getMonth() + n, 1);
     }
     function sameDay(a, b) {
-      return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+      return Boolean(a && b) && a.getTime() === b.getTime();
     }
-    function scenarioOf(date) {
-      return startOfDay(date) <= today ? "now" : "later";
+    function draftDate() {
+      return state.draft.date ? moveParse(state.draft.date) : null;
     }
-    function longDate(date) {
-      return date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    function tooFar(iso) {
+      return moveParse(iso) > moveAddDays(today, MOVE_MAX_DAYS);
     }
-    function shortDate(date) {
-      return date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-    }
-    function monthTitle(date) {
-      return date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-    }
-    function pad5(n) {
-      return String(n).padStart(5, "0");
-    }
-    function readingFor(date) {
-      if (customer() === "trad" || customer() === "offline") return null;
-      const diff = Math.round((startOfDay(date) - today) / DAY);
-      if (diff > 0 || diff < -40) return null;
-      if (diff === -12) return { src: "own", day: pad5(45210), night: pad5(12880) };
-      if (diff === -2 || diff === -7 || diff === -9) return null;
-      return { src: "smart", day: pad5(43000 + Math.abs(diff) * 17), night: pad5(11000 + Math.abs(diff) * 9) };
-    }
-    function setError(step, message) {
-      const el = $(`[data-error="${step}"]`, root);
-      if (!el) return;
-      el.hidden = !message;
-      el.textContent = message || "";
-    }
-    function emailValue() {
-      return ($("[data-email]", root).value || "").trim();
-    }
-    function mobileValue() {
-      return ($("[data-mobile]", root).value || "").trim();
-    }
-    function addressText() {
-      if (state.addrMode === "manual") {
-        const line = $("[data-addr-line]", root).value.trim();
-        const town = $("[data-addr-town]", root).value.trim();
-        const post = $("[data-addr-post]", root).value.trim();
-        return [line, town, post].filter(Boolean).join(", ");
-      }
-      const picked = $('input[name="forward-address"]:checked', root);
-      return ADDRESSES[Number(picked ? picked.value : 0)];
-    }
-    function readingsSummary() {
-      if (scenarioOf(state.moveDate) === "later") return `Reminder set for ${shortDate(state.moveDate)}`;
-      const stored = !state.manual && readingFor(state.readDate);
-      if (stored) {
-        return stored.src === "smart"
-          ? `Smart meter reading for ${shortDate(state.readDate)}`
-          : `Your reading for ${shortDate(state.readDate)}`;
-      }
-      const day = $("[data-day]", root).value.trim();
-      const night = $("[data-night]", root).value.trim();
-      return day && night ? `Day ${day}, night ${night}` : "Readings added";
+    function dateChanged() {
+      return Boolean(state.original) && state.draft.date !== state.original.date;
     }
 
-    function renderMonth(container, month, selected, opts) {
-      container.replaceChildren();
-      WEEK.forEach((label) => {
-        const dow = document.createElement("span");
-        dow.className = "move-dow";
-        dow.textContent = label;
-        container.append(dow);
-      });
-      const lead = (month.getDay() + 6) % 7;
-      for (let i = 0; i < lead; i++) {
-        const pad = document.createElement("span");
-        pad.className = "move-day is-pad";
-        container.append(pad);
-      }
-      const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
-      for (let day = 1; day <= days; day++) {
-        const date = new Date(month.getFullYear(), month.getMonth(), day);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "move-day";
-        const futureBlocked = opts.max && date > opts.max;
-        if (futureBlocked) btn.disabled = true;
-        if (sameDay(date, selected)) btn.classList.add("is-selected");
-        if (sameDay(date, today)) btn.classList.add("is-today");
-        if (opts.moveDate && sameDay(date, opts.moveDate)) btn.classList.add("is-moveout");
-        btn.setAttribute("aria-pressed", String(sameDay(date, selected)));
-        btn.setAttribute("aria-label", longDate(date));
-        const num = document.createElement("span");
-        num.textContent = String(day);
-        btn.append(num);
-        const info = opts.dots ? readingFor(date) : null;
-        if (info) {
-          const dot = document.createElement("span");
-          dot.className = `move-dot ${info.src}`;
-          btn.append(dot);
-          btn.setAttribute("aria-label", `${longDate(date)}, ${info.src === "smart" ? "smart meter reading" : "your reading"}`);
-        }
-        btn.addEventListener("click", () => opts.onPick(date));
-        container.append(btn);
-      }
-    }
-
-    function paint(focus) {
-      const scenario = scenarioOf(state.moveDate);
-
-      $$("[data-step]", root).forEach((section) => {
-        const on = Number(section.dataset.step) === state.step;
-        section.hidden = !on;
-      });
-      const live = $("[data-move-live]", root);
-      const heading = $(`[data-step="${state.step}"] h2`, root);
-      if (state.step === 5) {
-        const visible = $(`[data-step="5"] [data-when="${scenario}"] h2`, root);
-        if (visible) live.textContent = visible.textContent;
-      } else if (heading) live.textContent = heading.textContent;
-
-      $("[data-cal-title]", root).textContent = monthTitle(state.calMonth);
-      $("[data-move-selected]", root).textContent = longDate(state.moveDate);
-      renderMonth($("[data-move-cal]", root), state.calMonth, state.moveDate, {
-        onPick(date) {
-          state.moveDate = date;
-          state.readDate = date;
-          state.manual = false;
-          paint(false);
-        },
-      });
-
-      const now = scenario === "now";
-      $('[data-when="now"]', root).hidden = !now;
-      $('[data-when="later"]', root).hidden = now;
-      $("[data-out-date]", root).textContent = longDate(state.moveDate);
-      $("[data-read-date]", root).textContent = longDate(state.readDate);
-      const stored = readingFor(state.readDate);
-      const showStored = now && stored && !state.manual;
-      $("[data-stored]", root).hidden = !showStored;
-      $("[data-manual-card]", root).hidden = !(now && !showStored);
-      $("[data-manual-off]", root).hidden = !(stored && state.manual);
-      if (showStored) {
-        $("[data-read-tag]", root).textContent = stored.src === "smart" ? "Smart meter reading" : "Your reading";
-        $("[data-stored] .live-dot", root).hidden = stored.src !== "smart";
-        $("[data-read-day]", root).textContent = stored.day;
-        $("[data-read-night]", root).textContent = stored.night;
-        $("[data-read-note]", root).textContent =
-          stored.src === "smart"
-            ? `We have a smart meter reading for ${shortDate(state.readDate)}. We’ll use it as your final reading.`
-            : `You sent this reading for ${shortDate(state.readDate)}. We’ll use it as your final reading.`;
-      }
-      const picker = $("[data-picker]", root);
-      picker.hidden = !state.pickerOpen;
-      $("[data-open-picker]", root).setAttribute("aria-expanded", String(state.pickerOpen));
-      if (state.pickerOpen) {
-        $("[data-pick-title]", root).textContent = monthTitle(state.pickMonth);
-        renderMonth($("[data-pick-cal]", root), state.pickMonth, state.pending, {
-          max: today,
-          dots: true,
-          moveDate: state.moveDate,
-          onPick(date) {
-            state.pending = date;
-            paint(false);
-          },
+    /* Calendars */
+    const calendars = [];
+    function calendar(key, opts) {
+      const box = $(`[data-mo-cal="${key}"]`, root);
+      const pop = $("[data-cal-pop]", box);
+      const grid = $("[data-cal-grid]", box);
+      const toggle = $("[data-cal-toggle]", box);
+      const cal = { month: startOfMonth(today) };
+      function render() {
+        const selected = opts.value();
+        const min = opts.min();
+        const max = opts.max();
+        $("[data-cal-title]", box).textContent = cal.month.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+        $("[data-cal-prev]", box).disabled = cal.month <= startOfMonth(min);
+        $("[data-cal-next]", box).disabled = addMonths(cal.month, 1) > max;
+        grid.replaceChildren();
+        WEEK.forEach((label) => {
+          const dow = document.createElement("span");
+          dow.className = "move-dow";
+          dow.textContent = label;
+          dow.setAttribute("aria-hidden", "true");
+          grid.append(dow);
         });
-        const pendingInfo = readingFor(state.pending);
-        $("[data-pick-preview]", root).textContent = pendingInfo
-          ? `${longDate(state.pending)} · ${pendingInfo.src === "smart" ? "Smart meter reading" : "Your reading"} · Day ${pendingInfo.day} · Night ${pendingInfo.night}`
-          : `${longDate(state.pending)} · No reading stored. You can type one after you choose this date.`;
+        for (let i = 0; i < (cal.month.getDay() + 6) % 7; i++) {
+          const pad = document.createElement("span");
+          pad.className = "move-day is-pad";
+          grid.append(pad);
+        }
+        const days = new Date(cal.month.getFullYear(), cal.month.getMonth() + 1, 0).getDate();
+        for (let n = 1; n <= days; n++) {
+          const date = new Date(cal.month.getFullYear(), cal.month.getMonth(), n);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "move-day";
+          btn.disabled = date < min || date > max;
+          btn.classList.toggle("is-selected", sameDay(date, selected));
+          btn.classList.toggle("is-today", sameDay(date, today));
+          btn.setAttribute("aria-pressed", String(sameDay(date, selected)));
+          btn.setAttribute("aria-label", date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
+          btn.textContent = String(n);
+          btn.addEventListener("click", () => {
+            opts.onPick(date);
+            setOpen(false);
+            toggle.focus();
+          });
+          grid.append(btn);
+        }
       }
-
-      $("[data-tile-month]", root).textContent = state.moveDate.toLocaleDateString("en-GB", { month: "short" }).toUpperCase();
-      $("[data-tile-day]", root).textContent = String(state.moveDate.getDate());
-      $("[data-remind-date]", root).textContent = longDate(state.moveDate);
-
-      $("[data-email-view]", root).textContent = emailValue();
-      $("[data-mobile-view]", root).textContent = mobileValue();
-      $("[data-sum-date]", root).textContent = longDate(state.moveDate);
-      $("[data-sum-contact]", root).textContent = emailValue();
-      $("[data-sum-address]", root).textContent = addressText() || "Not added yet";
-      const occName = $("[data-occ-name]", root).value.trim();
-      $("[data-sum-occ]", root).textContent = $('[data-occ="y"]', root).classList.contains("is-on")
-        ? occName || "Details added"
-        : "Not known";
-      $("[data-sum-read]", root).textContent = readingsSummary();
-      $("[data-done-email]", root).textContent = emailValue();
-      $("[data-done-read]", root).textContent = scenario === "later" ? shortDate(state.moveDate) : "Already sent";
-
-      $('[data-step="5"]', root).setAttribute("aria-labelledby", scenario === "now" ? "move-q5" : "move-q5b");
-      if (focus) {
-        const target =
-          state.step === 5 ? $(`[data-step="5"] [data-when="${scenario}"] h2`, root) : $(`[data-step="${state.step}"] h2`, root);
+      function setOpen(open) {
+        pop.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        if (!open) return;
+        cal.month = startOfMonth(opts.value() || today);
+        render();
+        const target = $(".move-day.is-selected", grid) || $(".move-day.is-today:not(:disabled)", grid) || $(".move-day:not(:disabled)", grid);
         if (target) target.focus();
       }
-      state.booted = true;
+      toggle.addEventListener("click", () => setOpen(pop.hidden));
+      $("[data-cal-prev]", box).addEventListener("click", () => {
+        cal.month = addMonths(cal.month, -1);
+        render();
+      });
+      $("[data-cal-next]", box).addEventListener("click", () => {
+        cal.month = addMonths(cal.month, 1);
+        render();
+      });
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !pop.hidden) {
+          e.stopPropagation();
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if (!pop.hidden && !box.contains(e.target)) setOpen(false);
+      });
+      const api = { close: () => setOpen(false), box };
+      calendars.push(api);
+      return api;
     }
 
-    function showStep(next) {
-      state.step = next;
-      state.pickerOpen = false;
-      setError(next, "");
-      paint(state.booted);
+    const moveDateOpts = {
+      value: draftDate,
+      min: () => moveAddDays(today, -MOVE_PAST_DAYS),
+      max: () => moveAddDays(today, 365),
+    };
+    calendar("move", {
+      ...moveDateOpts,
+      onPick(date) {
+        state.draft.date = moveIso(date);
+        paintDate();
+      },
+    });
+    calendar("edit", {
+      ...moveDateOpts,
+      onPick(date) {
+        state.draft.date = moveIso(date);
+        paintEdit();
+      },
+    });
+    calendar("read", {
+      value: () => moveParse(readDate()),
+      min: () => {
+        const earliest = moveAddDays(draftDate(), -7);
+        return earliest > today ? today : earliest;
+      },
+      max: () => today,
+      onPick(date) {
+        state.readDate = moveIso(date);
+        Object.values(state.draft.readings || {}).forEach((r) => (r.date = state.readDate));
+        paintReadDate();
+      },
+    });
+
+    /* Views */
+    function show(view, focus = true) {
+      state.view = view;
+      calendars.forEach((c) => c.close());
+      views.forEach((el) => (el.hidden = el.dataset.view !== view));
+      const step = state.mode === "new" ? STEPS[view] : null;
+      const steps = $("[data-mo-steps]", root);
+      steps.hidden = !step;
+      if (step) {
+        $("[data-mo-step]", root).textContent = `Step ${step[0]} of 6: ${step[1]}`;
+        $("[data-mo-progress]", root).setAttribute("aria-valuenow", String(step[0]));
+        $$("[data-mo-progress] span", root).forEach((bar, i) => bar.classList.toggle("is-on", i < step[0]));
+      }
+      $("[data-mo-title]", root).textContent = view === "readings" && state.mode === "edit" ? "Final meter readings" : "Moving out";
+      $("[data-mo-heading]", root).hidden = view === "done";
+      root.classList.toggle("is-done", view === "done");
+      paint(view);
+      const heading = $(`[data-view="${view}"] [tabindex="-1"]`, root);
+      $("[data-mo-live]", root).textContent = heading ? heading.textContent.trim() : "";
+      if (focus) {
+        window.scrollTo({ top: 0 });
+        if (heading) heading.focus({ preventScroll: true });
+      }
     }
 
-    function applyScenario(name) {
-      state.moveDate = name === "later" ? addDays(today, 16) : addDays(today, -2);
-      state.readDate = state.moveDate;
-      state.pending = name === "later" ? today : state.moveDate;
-      state.calMonth = startOfMonth(state.moveDate);
-      state.manual = false;
-      state.pickerOpen = false;
-      const url = new URL(location.href);
-      url.searchParams.set("scenario", name);
-      history.replaceState(null, "", url);
-      paint(false);
-    }
-
-    document.addEventListener("click", (e) => {
-      if (!root.contains(e.target)) return;
-      const quick = e.target.closest("[data-quick]");
-      if (quick) {
-        state.moveDate = addDays(today, Number(quick.dataset.quick));
-        state.readDate = state.moveDate;
-        state.manual = false;
-        state.calMonth = startOfMonth(state.moveDate);
-        paint(false);
-        return;
-      }
-      if (e.target.closest("[data-cal-prev]")) {
-        state.calMonth = addMonths(state.calMonth, -1);
-        paint(false);
-        return;
-      }
-      if (e.target.closest("[data-cal-next]")) {
-        state.calMonth = addMonths(state.calMonth, 1);
-        paint(false);
-        return;
-      }
-      if (e.target.closest("[data-next]")) {
-        if (!validate(state.step)) return;
-        showStep(Math.min(7, state.step + 1));
-        return;
-      }
-      if (e.target.closest("[data-back]")) {
-        showStep(Math.max(1, state.step - 1));
-        return;
-      }
-      const edit = e.target.closest("[data-edit]");
-      if (edit) {
-        const key = edit.dataset.edit;
-        const field = $(`[data-${key}-edit]`, root);
-        const view = $(`[data-${key}-view]`, root);
-        const open = field.hidden;
-        field.hidden = !open;
-        view.hidden = open;
-        edit.textContent = open ? "Done" : "Edit";
-        if (open) $(`[data-${key}]`, root).focus();
-        return;
-      }
-      if (e.target.closest("[data-manual-address]")) {
-        state.addrMode = "manual";
-        $("[data-addr-list]", root).hidden = true;
-        $("[data-manual-fields]", root).hidden = false;
-        return;
-      }
-      if (e.target.closest("[data-use-list]")) {
-        state.addrMode = "list";
-        $("[data-addr-list]", root).hidden = false;
-        $("[data-manual-fields]", root).hidden = true;
-        return;
-      }
-      const occ = e.target.closest("[data-occ]");
-      if (occ) {
-        $$("[data-occ]", root).forEach((btn) => {
-          const on = btn === occ;
-          btn.classList.toggle("is-on", on);
-          btn.setAttribute("aria-pressed", String(on));
+    function paint(view) {
+      const d = state.draft;
+      const long = d.date ? moveOrdinal(moveParse(d.date)) : "";
+      if (view === "date") paintDate();
+      if (view === "address") gateAddress();
+      if (view === "reminder") moveFill($('[data-view="reminder"]', root), { date: long });
+      if (view === "readings") paintReadings();
+      if (view === "edit") paintEdit();
+      if (view === "review") {
+        const box = $('[data-view="review"]', root);
+        const o = d.occupier;
+        moveFill(box, {
+          date: long,
+          address: d.address,
+          email: d.email,
+          mobile: d.mobile,
+          phone: d.phone || "Not provided",
+          "occ-name": o.name || "Not provided",
+          "occ-email": o.email || "Not provided",
+          "occ-mobile": o.mobile || "Not provided",
+          "occ-phone": o.phone || "Not provided",
         });
-        $("[data-occ-fields]", root).hidden = occ.dataset.occ !== "y";
-        return;
+        $$(".mo-rv-list dd", box).forEach((dd) => dd.classList.toggle("is-empty", dd.textContent === "Not provided"));
+        $("[data-mo-rv-occ]", box).hidden = state.mode === "edit";
+        const showRead = Boolean(d.readings) && moveIsNow(d.date);
+        $("[data-mo-rv-read]", box).hidden = !showRead;
+        $("[data-mo-rv-reads]", box).hidden = !showRead;
+        $("[data-mo-rv-remind]", box).hidden = showRead;
+        $("[data-mo-rv-reads]", box).innerHTML = showRead ? reviewReadingsHtml(d.readings) : "";
       }
-      if (e.target.closest("[data-open-picker]")) {
-        state.pending = state.readDate;
-        state.pickMonth = startOfMonth(state.readDate);
-        state.pickerOpen = true;
-        paint(false);
-        return;
+      if (view === "notice") {
+        const notice = moveLoad();
+        const box = $('[data-view="notice"]', root);
+        moveFill(box, { date: moveOrdinal(moveParse(notice.date)), address: notice.address, email: notice.email });
+        $("[data-mo-nt-remind]", box).hidden = Boolean(notice.readings);
+        $("[data-mo-nt-read]", box).innerHTML = notice.readings ? moveReadingsHtml(notice.readings) : "";
       }
-      if (e.target.closest("[data-close-picker]")) {
-        state.pickerOpen = false;
-        paint(false);
-        return;
+      if (view === "done") {
+        const box = $('[data-view="done"]', root);
+        const now = moveIsNow(d.date);
+        $("[data-mo-done-title]", box).textContent = state.mode === "edit" ? "Moving out notice updated" : "We've got your moving out notice";
+        $("[data-mo-done-remind]", box).hidden = now;
+        $("[data-mo-done-bill]", box).hidden = !now;
+        const count = d.readings ? Object.keys(d.readings).length : 0;
+        moveFill(box, {
+          date: long,
+          email: d.email,
+          address: d.address,
+          "read-status": now && count ? `Sent for ${count} meter${count === 1 ? "" : "s"}` : `Due on ${long}`,
+        });
       }
-      if (e.target.closest("[data-pick-prev]")) {
-        state.pickMonth = addMonths(state.pickMonth, -1);
-        paint(false);
-        return;
-      }
-      if (e.target.closest("[data-pick-next]")) {
-        if (addMonths(state.pickMonth, 1) <= startOfMonth(today)) state.pickMonth = addMonths(state.pickMonth, 1);
-        paint(false);
-        return;
-      }
-      if (e.target.closest("[data-use-date]")) {
-        state.readDate = state.pending;
-        state.manual = false;
-        state.pickerOpen = false;
-        paint(false);
-        return;
-      }
-      if (e.target.closest("[data-manual-on]")) {
-        state.manual = true;
-        paint(false);
-        $("[data-day]", root).focus();
-        return;
-      }
-      if (e.target.closest("[data-manual-off]")) {
-        state.manual = false;
-        paint(false);
-        return;
-      }
-      if (e.target.closest("[data-calendar]")) {
-        downloadReminder(state.moveDate);
-        return;
-      }
-      const goto = e.target.closest("[data-goto]");
-      if (goto) showStep(Number(goto.dataset.goto));
-    });
-
-    onCustomerChange(() => paint(false));
-
-    $("[data-photo]", root).addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      const name = $("[data-photo-name]", root);
-      state.photoName = file ? file.name : "";
-      name.hidden = !file;
-      name.textContent = file ? `Photo added: ${file.name}` : "";
-    });
-
-    function validate(step) {
-      if (step === 2) {
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue())) {
-          setError(2, "Enter an email address like name@example.com.");
-          return false;
-        }
-        if (mobileValue().replace(/\s/g, "").length < 10) {
-          setError(2, "Enter a mobile number.");
-          return false;
-        }
-      }
-      if (step === 3 && state.addrMode === "manual") {
-        if (!$("[data-addr-line]", root).value.trim() || !$("[data-addr-post]", root).value.trim()) {
-          setError(3, "Enter the address line and the postcode.");
-          return false;
-        }
-      }
-      if (step === 4 && $('[data-occ="y"]', root).classList.contains("is-on")) {
-        if (!$("[data-occ-name]", root).value.trim()) {
-          setError(4, "Enter the name of the person moving in, or choose No.");
-          return false;
-        }
-      }
-      if (step === 5 && scenarioOf(state.moveDate) === "now" && (state.manual || !readingFor(state.readDate))) {
-        const day = $("[data-day]", root).value.trim();
-        const night = $("[data-night]", root).value.trim();
-        if (!/^\d{1,6}$/.test(day) || !/^\d{1,6}$/.test(night)) {
-          setError(5, "Enter the day and night readings as numbers.");
-          return false;
-        }
-      }
-      setError(step, "");
-      return true;
     }
 
-    function downloadReminder(date) {
-      const p = (n) => String(n).padStart(2, "0");
-      const day = `${date.getFullYear()}${p(date.getMonth() + 1)}${p(date.getDate())}`;
-      const next = addDays(date, 1);
-      const end = `${next.getFullYear()}${p(next.getMonth() + 1)}${p(next.getDate())}`;
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Home Energy//Moving out//EN",
-        "BEGIN:VEVENT",
-        `DTSTART;VALUE=DATE:${day}`,
-        `DTEND;VALUE=DATE:${end}`,
-        "SUMMARY:Send your final meter readings",
-        "DESCRIPTION:Day and night readings for meter 22L4399661.",
-        "END:VEVENT",
-        "END:VCALENDAR",
-      ].join("\r\n");
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-      link.download = "final-meter-reading.ics";
-      document.body.append(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+    function paintDate() {
+      const date = draftDate();
+      const box = $('[data-view="date"]', root);
+      const out = $("[data-cal-value]", box);
+      out.textContent = date ? moveOrdinal(date) : "Choose a date";
+      out.classList.toggle("is-set", Boolean(date));
+      const far = Boolean(date) && tooFar(state.draft.date);
+      $("[data-mo-date-note]", box).hidden = !date || far;
+      $("[data-mo-far]", box).hidden = !far;
+      $('[data-act="date-next"]', box).disabled = !date || far;
     }
 
-    paint(false);
+    function gateAddress() {
+      const ready = ["house", "line1", "town", "post"].every((key) => value(key));
+      $('[data-act="address-next"]', root).disabled = !ready;
+    }
+
+    function paintEdit() {
+      const box = $('[data-view="edit"]', root);
+      const d = state.draft;
+      const date = draftDate();
+      moveFill(box, { date: moveOrdinal(moveParse(state.original.date)), address: state.original.address });
+      $("[data-mo-edit-date-view]", box).hidden = state.editDate;
+      $('[data-mo-cal="edit"]', box).hidden = !state.editDate;
+      const out = $('[data-mo-cal="edit"] [data-cal-value]', box);
+      out.textContent = moveOrdinal(date);
+      out.classList.add("is-set");
+      const far = tooFar(d.date);
+      $("[data-mo-far]", box).hidden = !far;
+      const note = $("[data-mo-edit-note]", box);
+      note.parentElement.hidden = far;
+      if (!dateChanged()) note.textContent = "Editing your moving out date might require you to submit new meter readings";
+      else if (moveIsNow(d.date)) note.textContent = "As you have edited your moving out date we will require you to submit meter readings on the next screen";
+      else note.innerHTML = `On <b>${moveOrdinal(date)}</b> you'll need to submit the final meter readings online.`;
+      $("[data-mo-edit-addr-view]", box).hidden = state.editAddress;
+      field("edit-address").hidden = !state.editAddress;
+      const addr = state.editAddress ? value("edit-address") : state.original.address;
+      $('[data-act="edit-next"]', box).disabled = far || !(dateChanged() || (addr && addr !== state.original.address));
+    }
+
+    /* Final meter readings */
+    const READ_OK = /^\d{1,8}$/;
+    function currentMeter() {
+      return MOVE_METERS[state.meter];
+    }
+    function readDate() {
+      if (!state.readDate) {
+        const first = Object.values(state.draft.readings || {}).find((r) => r.date);
+        state.readDate = first ? first.date : moveIso(today);
+      }
+      return state.readDate;
+    }
+    function readingFor(m) {
+      if (!state.draft.readings) state.draft.readings = {};
+      if (!state.draft.readings[m.id]) state.draft.readings[m.id] = { date: readDate(), values: {} };
+      return state.draft.readings[m.id];
+    }
+    function currentReading() {
+      return readingFor(currentMeter());
+    }
+    function meterComplete(m) {
+      const r = state.draft.readings && state.draft.readings[m.id];
+      return Boolean(r) && m.registers.every((reg) => READ_OK.test(r.values[reg.key] || ""));
+    }
+    function storeInputs() {
+      const reading = currentReading();
+      reading.date = readDate();
+      $$("[data-reg]", root).forEach((input) => (reading.values[input.dataset.reg] = input.value));
+    }
+    function regName(m, r) {
+      if (m.registers.length === 1) return { name: "Reading", code: "" };
+      const [code, name] = r.label.split("-");
+      return { name, code };
+    }
+    function paintReadDate() {
+      const date = moveParse(readDate());
+      $('[data-mo-cal="read"] [data-cal-value]', root).textContent = sameDay(date, today) ? `Today, ${moveOrdinal(date)}` : moveOrdinal(date);
+    }
+    function paintFeedback(input) {
+      const m = currentMeter();
+      const r = m.registers.find((reg) => reg.key === input.dataset.reg);
+      const out = $(`[data-mo-fb="${r.key}"]`, root);
+      const value = input.value;
+      let tone = "";
+      let text = "";
+      if (READ_OK.test(value)) {
+        const used = Number(value) - r.prev;
+        if (used < 0) {
+          tone = "warn";
+          text = `This is lower than your last reading of ${r.prev.toLocaleString("en-GB")} ${m.unit}. Please check you've entered it correctly.`;
+        } else {
+          tone = "ok";
+          text = `That's ${used.toLocaleString("en-GB")} ${m.unit} used since your last reading.`;
+        }
+      }
+      out.className = `mo-rd-fb${tone ? ` is-${tone}` : ""}`;
+      out.innerHTML = text ? `${tone === "warn" ? MOVE_ICON.alert : MOVE_ICON.ok}<span>${text}</span>` : "";
+    }
+    function paintReadings() {
+      const m = currentMeter();
+      const reading = currentReading();
+      const box = $('[data-view="readings"]', root);
+      const last = state.meter === MOVE_METERS.length - 1;
+      state.reached = Math.max(state.reached, state.meter);
+      moveFill(box, {
+        "meter-count": String(MOVE_METERS.length),
+        "meter-title": `${m.fuel} meter ${state.meter + 1} of ${MOVE_METERS.length}`,
+      });
+      $("[data-mo-fuel-ico]", box).innerHTML = MOVE_ICON[m.fuel];
+      $("[data-mo-meters]", box).innerHTML = MOVE_METERS.map((meter, i) => {
+        const now = i === state.meter;
+        const done = !now && meterComplete(meter);
+        const status = now ? "Entering now" : done ? "Reading added" : "To do";
+        const open = i <= state.reached && !now;
+        return `<li>
+          <button type="button" class="mo-rd-tab${now ? " is-now" : ""}${done ? " is-done" : ""}" data-mo-meter="${i}"${now ? ' aria-current="step"' : ""}${open ? "" : " disabled"}>
+            <span class="${done ? "mo-rd-tab-ico" : "fuel-tile mo-rd-tab-ico"}" aria-hidden="true">${done ? MOVE_ICON.ok : MOVE_ICON[meter.fuel]}</span>
+            <span class="mo-rd-tab-text"><b>${meter.fuel}</b><small>${meter.id}</small></span>
+            <span class="sr-only">, ${status}</span>
+          </button>
+        </li>`;
+      }).join("");
+      paintReadDate();
+      const lastSent = moveAddDays(today, -17).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+      $("[data-mo-enter]", box).innerHTML = m.registers
+        .map((r) => {
+          const { name, code } = regName(m, r);
+          return `<div class="mo-rd-field">
+            <label for="mo-reg-${r.key}">${name}${code ? ` <span class="mo-rd-code">(${code} on your meter)</span>` : ""}</label>
+            <span class="mo-unit">
+              <input class="mo-input mo-rd-input" id="mo-reg-${r.key}" type="text" inputmode="numeric" autocomplete="off" maxlength="8" data-reg="${r.key}" value="${reading.values[r.key] || ""}" aria-describedby="mo-last-${r.key} mo-fb-${r.key}" />
+              <span aria-hidden="true">${m.unit}</span>
+            </span>
+            <p class="mo-rd-last" id="mo-last-${r.key}">Whole numbers only. Last reading ${r.prev.toLocaleString("en-GB")} ${m.unit} on ${lastSent}.</p>
+            <p class="mo-rd-fb" id="mo-fb-${r.key}" data-mo-fb="${r.key}" aria-live="polite"></p>
+          </div>`;
+        })
+        .join("");
+      $$("[data-reg]", box).forEach(paintFeedback);
+      $('[data-act="reading-next"]', box).textContent = last ? "Continue to review" : `Continue to meter ${state.meter + 2}`;
+      gateReading();
+    }
+    function gateReading() {
+      const inputs = $$("[data-reg]", root);
+      $('[data-act="reading-next"]', root).disabled = !inputs.every((input) => READ_OK.test(input.value));
+    }
+    function goToMeter(i) {
+      state.meter = i;
+      show("readings", false);
+      const m = currentMeter();
+      $("[data-mo-live]", root).textContent = `Meter ${i + 1} of ${MOVE_METERS.length}: ${m.fuel}, serial number ${m.id}`;
+      const input = $("[data-reg]", root);
+      if (input) input.focus();
+    }
+
+    /* Moving between views */
+    function back() {
+      calendars.forEach((c) => c.close());
+      if (state.returnTo && ["date", "contact", "address", "occupier"].includes(state.view)) {
+        show(state.returnTo);
+        return;
+      }
+      const v = state.view;
+      if (v === "contact") show(state.mode === "edit" ? "review" : "date");
+      else if (v === "address") show("contact");
+      else if (v === "occupier") show("address");
+      else if (v === "reminder") show(state.mode === "edit" ? "edit" : "occupier");
+      else if (v === "readings") {
+        storeInputs();
+        if (state.meter > 0) goToMeter(state.meter - 1);
+        else show(state.mode === "edit" ? "edit" : "occupier");
+      } else if (v === "review") {
+        if (state.mode === "edit" && !dateChanged()) show("edit");
+        else if (moveIsNow(state.draft.date)) {
+          state.meter = MOVE_METERS.length - 1;
+          show("readings");
+        } else show("reminder");
+      }
+    }
+
+    function toStepFive() {
+      if (moveIsNow(state.draft.date)) {
+        state.meter = 0;
+        state.reached = 0;
+        state.readDate = null;
+        show("readings");
+      } else {
+        state.draft.readings = null;
+        show("reminder");
+      }
+    }
+
+    function nextOrReview(view) {
+      if (state.returnTo) {
+        state.returnTo = null;
+        show("review");
+      } else show(view);
+    }
+
+    function setError(key, message) {
+      const el = $(`[data-err="${key}"]`, root);
+      el.hidden = !message;
+      el.textContent = message || "";
+      field(key).setAttribute("aria-invalid", String(Boolean(message)));
+      return !message;
+    }
+
+    function digits(text) {
+      return text.replace(/\D/g, "");
+    }
+
+    const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const CHECKS = {
+      email: () => (EMAIL.test(value("email")) ? "" : "Enter an email address like name@example.com"),
+      mobile: () => (/^07\d{9}$/.test(digits(value("mobile"))) ? "" : "Enter a mobile number like 07700 900123"),
+      phone: () => (!value("phone") || digits(value("phone")).length >= 10 ? "" : "Enter a telephone number like 01632 960001"),
+      post: () => (/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(value("post").toUpperCase().replace(/\s+/g, "")) ? "" : "Enter a postcode like NW1 6XE"),
+      "occ-email": () => (!value("occ-email") || EMAIL.test(value("occ-email")) ? "" : "Enter an email address like name@example.com"),
+    };
+    function check(key) {
+      return setError(key, CHECKS[key]());
+    }
+
+    function validContact() {
+      const ok = ["email", "mobile", "phone"].map(check).every(Boolean);
+      const first = $('[data-view="contact"] [aria-invalid="true"]', root);
+      if (first) first.focus();
+      return ok;
+    }
+
+    function addressText() {
+      const house = value("house");
+      const street = /^\d+[a-z]?$/i.test(house) ? `${house} ${value("line1")}` : `${house}, ${value("line1")}`;
+      const post = value("post").toUpperCase().replace(/\s+/g, "").replace(/^(.+)(\d[A-Z]{2})$/, "$1 $2");
+      return [street, value("line2"), value("town"), post].filter(Boolean).join(", ");
+    }
+
+    function startNew() {
+      state.mode = "new";
+      state.original = null;
+      state.returnTo = null;
+      state.meter = 0;
+      state.readDate = null;
+      state.draft = blankDraft();
+      show("date", false);
+    }
+
+    function startEdit(focus = true) {
+      const notice = moveLoad();
+      state.mode = "edit";
+      state.original = notice;
+      state.draft = JSON.parse(JSON.stringify(notice));
+      state.returnTo = null;
+      state.readDate = null;
+      state.editDate = false;
+      state.editAddress = false;
+      field("edit-address").value = notice.address;
+      show("edit", focus);
+    }
+
+    function submit() {
+      const d = state.draft;
+      if (!moveIsNow(d.date)) d.readings = null;
+      if (state.mode === "edit" && moveScenario() === "fail") {
+        moveModal({
+          tone: "alert",
+          title: "Moving out notice update failed",
+          text: "Something went wrong while updating your notice. Please contact us to proceed.",
+          actions: [
+            ["Return home", "secondary", () => (location.href = "portal.html")],
+            ["Contact us", "primary", () => toast("Contact us isn't part of this demo yet")],
+          ],
+        });
+        return;
+      }
+      moveSave(JSON.parse(JSON.stringify(d)));
+      show("done");
+    }
+
+    root.addEventListener("click", (e) => {
+      const act = e.target.closest("[data-act]");
+      if (!act) return;
+      const a = act.dataset.act;
+      const d = state.draft;
+      if (a === "back") back();
+      else if (a === "date-next") {
+        if (state.returnTo) toStepFive();
+        else show("contact");
+      } else if (a === "contact-next") {
+        if (!validContact()) return;
+        d.email = value("email");
+        d.mobile = value("mobile");
+        d.phone = value("phone");
+        nextOrReview("address");
+      } else if (a === "address-next") {
+        if (!check("post")) {
+          field("post").focus();
+          return;
+        }
+        d.address = addressText();
+        nextOrReview("occupier");
+      } else if (a === "occupier-next") {
+        if (!check("occ-email")) {
+          field("occ-email").focus();
+          return;
+        }
+        d.occupier = { name: value("occ-name"), email: value("occ-email"), mobile: value("occ-mobile"), phone: value("occ-phone") };
+        if (state.returnTo) nextOrReview();
+        else toStepFive();
+      } else if (a === "reminder-next") show("review");
+      else if (a === "reading-next") {
+        storeInputs();
+        const missing = MOVE_METERS.findIndex((m) => !meterComplete(m));
+        if (state.meter < MOVE_METERS.length - 1) goToMeter(state.meter + 1);
+        else if (missing >= 0) goToMeter(missing);
+        else show("review");
+      } else if (a === "goto-date") {
+        if (state.mode === "edit") show("edit");
+        else {
+          state.returnTo = "review";
+          show("date");
+        }
+      } else if (a === "goto-address") {
+        if (state.mode === "edit") {
+          state.editAddress = true;
+          show("edit");
+          field("edit-address").focus();
+        } else {
+          state.returnTo = "review";
+          show("address");
+        }
+      } else if (a === "goto-contact") {
+        field("email").value = d.email;
+        field("mobile").value = d.mobile;
+        field("phone").value = d.phone;
+        state.returnTo = "review";
+        show("contact");
+      } else if (a === "goto-occupier") {
+        state.returnTo = "review";
+        show("occupier");
+      } else if (a === "goto-readings") {
+        state.meter = 0;
+        show("readings");
+      } else if (a === "submit") submit();
+      else if (a === "start-edit") startEdit();
+      else if (a === "edit-cancel") show("notice");
+      else if (a === "edit-date") {
+        state.editDate = true;
+        paintEdit();
+        setTimeout(() => $('[data-mo-cal="edit"] [data-cal-toggle]', root).click());
+      } else if (a === "edit-address") {
+        state.editAddress = true;
+        paintEdit();
+        field("edit-address").focus();
+      } else if (a === "edit-next") {
+        if (state.editAddress && value("edit-address")) d.address = value("edit-address");
+        if (dateChanged()) {
+          if (moveIsNow(d.date)) d.readings = {};
+          toStepFive();
+        } else show("review");
+      }
+    });
+
+    root.addEventListener("focusout", (e) => {
+      const key = e.target.dataset && e.target.dataset.f;
+      if (key in CHECKS && e.target.value.trim()) check(key);
+    });
+
+    root.addEventListener("input", (e) => {
+      if (e.target.matches("[data-reg]")) {
+        const clean = e.target.value.replace(/\D/g, "");
+        if (clean !== e.target.value) e.target.value = clean;
+        paintFeedback(e.target);
+        gateReading();
+      } else if (e.target.closest('[data-view="address"]')) {
+        if (e.target.matches('[data-f="post"]')) setError("post", "");
+        gateAddress();
+      } else if (e.target.matches('[data-f="edit-address"]')) paintEdit();
+      else if (e.target.matches("[data-f]") && $(`[data-err="${e.target.dataset.f}"]`, root)) setError(e.target.dataset.f, "");
+    });
+
+    root.addEventListener("click", (e) => {
+      const tab = e.target.closest("[data-mo-meter]");
+      if (!tab || tab.disabled) return;
+      storeInputs();
+      goToMeter(Number(tab.dataset.moMeter));
+    });
+
+    root.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || !e.target.matches("[data-reg]")) return;
+      e.preventDefault();
+      const inputs = $$("[data-reg]", root);
+      const next = inputs[inputs.indexOf(e.target) + 1];
+      const go = $('[data-act="reading-next"]', root);
+      if (next) next.focus();
+      else if (!go.disabled) go.click();
+    });
+
+    window.addEventListener("he-move-change", () => {
+      const notice = moveLoad();
+      if (notice && ["date", "notice"].includes(state.view)) {
+        state.mode = "edit";
+        show("notice", false);
+      } else if (!notice && state.view !== "done") startNew();
+    });
+
+    const notice = moveLoad();
+    if (!notice) startNew();
+    else if (new URLSearchParams(location.search).get("edit")) startEdit(false);
+    else {
+      state.mode = "edit";
+      show("notice", false);
+    }
   }
 
   function initBooking() {
@@ -3420,6 +3968,7 @@
     initBooking();
     initTariff();
     initBills();
+    initMoveShared();
     initMovingOut();
     initAccount();
     initPsr();
