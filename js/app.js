@@ -1146,43 +1146,21 @@
     const pageSize = 10;
     const files = new Map();
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const plan = new URLSearchParams(location.search).get("plan") === "bill" ? "bill" : "dd";
+    const closeIcon = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>';
+    const chevIcon = '<svg class="icon chev" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg>';
+    const statement = window.HEBillsData;
+    const insights = window.HEBillsInsights;
+    if (!statement || !insights) {
+      console.error("Bills page needs js/bills-insights.js and js/bills-data.js before app.js");
+      return;
+    }
+    // TODO: the statement API has no payment method or next Direct Debit yet. Switch to "api" when it does.
+    const PAYMENT_METHOD_SOURCE = "prototype";
+    const plan = PAYMENT_METHOD_SOURCE === "prototype" && new URLSearchParams(location.search).get("plan") === "bill" ? "bill" : "dd";
+    const DISMISSED_KEY = "he-bill-insights-dismissed";
 
-    const transactions = [
-      { date: "2025-06-15", label: "15th June 2025", kind: "payment", text: "Direct Debit payment of £116 received", amount: "14.23", dir: "CR" },
-      { date: "2025-06-14", label: "14th June 2025", kind: "bill", text: "We billed you £90.04", amount: "9.38", dir: "DR" },
-      { date: "2025-06-14", label: "14th June 2025", kind: "bill", text: "We billed you £90.04", amount: "84.38", dir: "DR" },
-      { date: "2025-06-14", label: "14th June 2025", kind: "bill", text: "We billed you £90.04", amount: "9.38", dir: "CR" },
-      { date: "2025-06-13", label: "13th June 2025", kind: "payment", text: "Bank transfer of £100 received", amount: "34.38", dir: "CR" },
-      { date: "2025-06-12", label: "12th June 2025", kind: "payment", text: "Direct Debit payment of £116 received", amount: "9.38", dir: "CR" },
-      { date: "2025-06-12", label: "12th June 2025", kind: "payment", text: "Bank transfer of £100 received", amount: "9.38", dir: "CR" },
-      { date: "2025-06-12", label: "12th June 2025", kind: "payment", text: "Bank transfer of £100 received", amount: "9.38", dir: "DR" },
-      { date: "2025-06-14", label: "14th June 2025", kind: "bill", text: "We billed you £90.04", amount: "9.38", dir: "CR" },
-      { date: "2025-05-15", label: "15th May 2025", kind: "payment", text: "Direct Debit payment of £116 received", amount: "25.40", dir: "CR" },
-      { date: "2025-05-14", label: "14th May 2025", kind: "bill", text: "We billed you £90.04", amount: "90.60", dir: "DR" },
-      { date: "2025-04-15", label: "15th April 2025", kind: "payment", text: "Direct Debit payment of £116 received", amount: "0.56", dir: "CR" },
-      { date: "2025-04-12", label: "12th April 2025", kind: "payment", text: "Bank transfer of £100 received", amount: "116.56", dir: "DR" },
-      { date: "2025-03-14", label: "14th March 2025", kind: "bill", text: "We billed you £90.04", amount: "16.56", dir: "DR" },
-      { date: "2025-03-12", label: "12th March 2025", kind: "payment", text: "Direct Debit payment of £116 received", amount: "73.48", dir: "CR" },
-    ];
-
-    const bills = [
-      { date: "2025-10-25", label: "25th October 2025", inv: "INV-2025-2685", total: "407.21", elec: "226.25", gas: "180.96" },
-      { date: "2025-09-20", label: "20th September 2025", inv: "INV-2025-5174", total: "400.24", elec: "207.85", gas: "192.39" },
-      { date: "2025-08-15", label: "15th August 2025", inv: "INV-2025-0258", total: "409.59", elec: "219.24", gas: "190.35" },
-      { date: "2025-07-12", label: "12th July 2025", inv: "INV-2025-0301", total: "398.27", elec: "211.07", gas: "187.20" },
-      { date: "2025-06-08", label: "8th June 2025", inv: "INV-2025-0347", total: "398.27", elec: "211.07", gas: "187.20" },
-      { date: "2025-05-04", label: "4th May 2025", inv: "INV-2025-0401", total: "404.25", elec: "224.40", gas: "179.85" },
-      { date: "2025-04-03", label: "3rd April 2025", inv: "INV-2025-0512", total: "427.03", elec: "248.45", gas: "178.58" },
-      { date: "2025-03-03", label: "3rd March 2025", inv: "INV-2025-0201", total: "412.10", elec: "230.00", gas: "182.10" },
-      { date: "2025-02-04", label: "4th February 2025", inv: "INV-2025-0144", total: "389.55", elec: "210.20", gas: "179.35" },
-      { date: "2025-01-06", label: "6th January 2025", inv: "INV-2025-0088", total: "421.40", elec: "240.10", gas: "181.30" },
-      { date: "2024-12-05", label: "5th December 2024", inv: "INV-2024-0612", total: "398.90", elec: "215.40", gas: "183.50" },
-      { date: "2024-11-04", label: "4th November 2024", inv: "INV-2024-0550", total: "405.12", elec: "222.00", gas: "183.12" },
-      { date: "2024-10-06", label: "6th October 2024", inv: "INV-2024-0488", total: "392.70", elec: "208.15", gas: "184.55" },
-      { date: "2024-09-08", label: "8th September 2024", inv: "INV-2024-0410", total: "410.33", elec: "225.00", gas: "185.33" },
-      { date: "2024-08-05", label: "5th August 2024", inv: "INV-2024-0333", total: "386.40", elec: "200.10", gas: "186.30" },
-    ];
+    let transactions = [];
+    let bills = [];
 
     let txShown = pageSize;
     let billShown = pageSize;
@@ -1215,6 +1193,27 @@
       return id;
     }
 
+    const pounds = (value) => (String(value).startsWith("-") ? `-£${String(value).slice(1)}` : `£${value}`);
+    const billFileName = (item) => `HomeEnergy-bill-${item.inv ? `${item.inv}-` : ""}${item.date}.txt`;
+    const isZero = (item) => Number(item.amount.replace(/,/g, "")) === 0;
+
+    function balanceLine(item) {
+      if (isZero(item)) return "Balance £0.00";
+      return `Balance £${item.amount} ${item.dir} (${item.dir === "CR" ? "in credit" : "in debit"})`;
+    }
+
+    function balanceHtml(item) {
+      if (isZero(item)) return '<p class="tx-bal">£0.00</p>';
+      const word = item.dir === "CR" ? "in credit" : "in debit";
+      const cls = item.dir === "CR" ? "is-credit" : "is-debit";
+      return `<p class="tx-bal ${cls}">£${item.amount} ${item.dir}<span class="sr-only">, ${word}</span></p>`;
+    }
+
+    function txText(item) {
+      const chip = item.chip === "whd" ? '<a class="tx-chip" href="site-whd-details.html">Warm Home Discount</a>' : "";
+      return `<div><p class="tx-date"><time datetime="${item.date}">${item.label}</time></p><p class="tx-desc${item.unmapped ? " is-tbc" : ""}">${item.text}</p>${chip}</div>`;
+    }
+
     function paintTx() {
       const matched = ordered(
         transactions.filter((item) => filter === "all" || item.kind === filter),
@@ -1222,13 +1221,13 @@
       );
       txList.innerHTML = matched
         .map((item, i) => {
-          const word = item.dir === "CR" ? "in credit" : "in debit";
-          const cls = item.dir === "CR" ? "is-credit" : "is-debit";
-          const id = `tx-${i}`;
           const download = item.kind === "bill"
-            ? `<button type="button" class="tx-download" data-file="${saveFile(id, "bill.txt", [item.label, item.text, "Balance £" + item.amount + " " + item.dir + " (" + word + ")"])}">Download ${dlIcon}</button>`
+            ? `<button type="button" class="tx-download" data-file="${saveFile(`tx-${i}`, billFileName(item), [item.label, item.text, balanceLine(item)])}">Download ${dlIcon}</button>`
             : "";
-          return `<article class="tx"${i >= txShown ? " hidden" : ""}><div><p class="tx-date"><time datetime="${item.date}">${item.label}</time></p><p class="tx-desc">${item.text}</p></div><div class="tx-side"><p class="tx-bal ${cls}">£${item.amount} ${item.dir}<span class="sr-only">, ${word}</span></p>${download}</div></article>`;
+          const group = item.group
+            ? `<button type="button" class="tx-more" data-tx-group aria-expanded="false" aria-controls="tx-group-${i}"><span>Show original payments</span>${chevIcon}</button><ul class="tx-group" id="tx-group-${i}" hidden>${item.group.map((row) => `<li>${txText(row)}<div class="tx-side">${balanceHtml(row)}</div></li>`).join("")}</ul>`
+            : "";
+          return `<article class="tx"${i >= txShown ? " hidden" : ""}>${txText(item)}<div class="tx-side">${balanceHtml(item)}${download}</div>${group}</article>`;
         })
         .join("");
       const visible = Math.min(txShown, matched.length);
@@ -1241,15 +1240,18 @@
       const matched = ordered(bills, billNewest);
       billList.innerHTML = matched
         .map((item, i) => {
-          const id = `bill-${item.inv}`;
-          saveFile(id, `${item.inv}.txt`, [
+          const id = `bill-${i}`;
+          const hasSplit = item.elec != null && item.gas != null;
+          saveFile(id, billFileName(item), [
             item.label,
             item.inv,
-            `Total £${item.total}`,
-            `Electricity £${item.elec}`,
-            `Gas £${item.gas}`,
-          ]);
-          return `<article class="bill-card"${i >= billShown ? " hidden" : ""}><div class="bill-card-top"><div><p class="bill-date"><time datetime="${item.date}">${item.label}</time></p><p class="bill-inv">${item.inv}</p></div><button type="button" class="bill-dl" data-file="${id}">Download bill ${dlIcon}</button></div><p class="bill-total">£${item.total}</p><p class="bill-split"><span><span class="fuel-tile" aria-hidden="true">${bolt}</span>Electricity £${item.elec}</span><span><span class="fuel-tile" aria-hidden="true">${flame}</span>Gas £${item.gas}</span></p></article>`;
+            `Total ${pounds(item.total)}`,
+            ...(hasSplit ? [`Electricity £${item.elec}`, `Gas £${item.gas}`] : []),
+          ].filter(Boolean));
+          const split = hasSplit
+            ? `<p class="bill-split"><span><span class="fuel-tile" aria-hidden="true">${bolt}</span>Electricity £${item.elec}</span><span><span class="fuel-tile" aria-hidden="true">${flame}</span>Gas £${item.gas}</span></p>`
+            : "";
+          return `<article class="bill-card"${i >= billShown ? " hidden" : ""}><div class="bill-card-top"><div><p class="bill-date"><time datetime="${item.date}">${item.label}</time></p><p class="bill-inv">${item.inv}</p></div><button type="button" class="bill-dl" data-file="${id}">Download bill ${dlIcon}</button></div><p class="bill-total">${pounds(item.total)}</p>${split}</article>`;
         })
         .join("");
       const visible = Math.min(billShown, matched.length);
@@ -1257,10 +1259,115 @@
       billMore.hidden = visible >= matched.length;
     }
 
+    function paintSummary(rows) {
+      const summary = statement.paymentSummary(rows);
+      const balancePence = insights.pence(summary.balance);
+      const word = balancePence > 0 ? "in debit" : balancePence < 0 ? "in credit" : "";
+      $$("[data-pay-balance]", root).forEach((el) => {
+        el.innerHTML = `${insights.formatMoney(summary.balance)}${word ? ` <span>${word}</span>` : ""}`;
+      });
+      const dateEl = $("[data-last-pay-date]", root);
+      const amountEl = $("[data-last-pay-amount]", root);
+      const last = summary.lastPayment;
+      dateEl.closest("div").hidden = !last;
+      amountEl.closest("div").hidden = !last;
+      if (!last) return;
+      dateEl.dateTime = last.date;
+      dateEl.textContent = last.label;
+      amountEl.textContent = insights.formatMoney(last.amount);
+    }
+
+    const insightSection = $("[data-insights]", root);
+    const insightList = $("[data-insight-list]", root);
+
+    function dismissedInsights() {
+      try {
+        return JSON.parse(sessionStorage.getItem(DISMISSED_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function insightCard(id, heading, body) {
+      return `<article class="bill-insight" data-insight="${id}" aria-labelledby="insight-${id}"><div class="bill-insight-head"><h3 id="insight-${id}">${heading}</h3><button type="button" class="bill-insight-close" data-insight-dismiss aria-label="Dismiss ${heading}">${closeIcon}</button></div>${body}</article>`;
+    }
+
+    function paintInsights(rows) {
+      const money = insights.formatMoney;
+      const cards = [];
+
+      const yoy = insights.yearOnYear(rows);
+      if (yoy) {
+        const copy = insights.yearOnYearText(yoy);
+        cards.push(["year-on-year", "Compared with last year", `<p class="bill-insight-text">${copy.sentence}</p>${copy.detail ? `<p class="bill-insight-sub">${copy.detail}</p>` : ""}`]);
+      }
+
+      const year = insights.lastTwelveMonths(rows);
+      if (year && year.billMonths) {
+        const stat = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+        cards.push(["last-12-months", "Your last 12 months", `<p class="bill-insight-text">From ${insights.monthName(year.firstMonth)} to ${insights.monthName(year.lastMonth)}.</p><dl class="bill-insight-stats">${stat("Billed", money(year.billed))}${stat("Paid", money(year.paid))}${stat("Credits", money(year.credits))}${stat("Average bill", money(year.averageBill))}</dl>`]);
+      }
+
+      const higher = insights.higherBill(rows);
+      if (higher) {
+        cards.push(["higher-bill", "Why is this bill higher?", `<p class="bill-insight-text">Your latest bill of ${money(higher.amount)} is more than your recent average of ${money(higher.average)}.</p><button type="button" class="bill-insight-toggle" data-insight-toggle aria-expanded="false" aria-controls="insight-higher-reasons"><span>Show possible reasons</span>${chevIcon}</button><ul class="bill-insight-reasons" id="insight-higher-reasons" hidden>${higher.reasons.map((reason) => `<li>${reason}</li>`).join("")}</ul>`]);
+      }
+
+      const meter = insights.meterNudge(rows);
+      if (meter) {
+        cards.push(["meter-reading", "Help keep your bills accurate", `<p class="bill-insight-text"><a href="${meter.href}">Submit a meter reading.</a></p>`]);
+      }
+
+      const winter = insights.winterHeadsUp(rows);
+      if (winter) {
+        cards.push(["winter", "Winter is on its way", `<p class="bill-insight-text">Last winter your bills averaged ${money(winter.average)} a month.</p>`]);
+      }
+
+      const hidden = dismissedInsights();
+      const shown = cards.filter(([id]) => !hidden.includes(id));
+      insightList.innerHTML = shown.map((card) => insightCard(...card)).join("");
+      insightSection.hidden = shown.length === 0;
+    }
+
+    insightList.addEventListener("click", (e) => {
+      const toggle = e.target.closest("[data-insight-toggle]");
+      if (toggle) {
+        const open = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.querySelector("span").textContent = open ? "Hide possible reasons" : "Show possible reasons";
+        $(`#${toggle.getAttribute("aria-controls")}`).hidden = !open;
+        return;
+      }
+      const close = e.target.closest("[data-insight-dismiss]");
+      if (!close) return;
+      const card = close.closest("[data-insight]");
+      const next = card.nextElementSibling || card.previousElementSibling;
+      try {
+        sessionStorage.setItem(DISMISSED_KEY, JSON.stringify([...dismissedInsights(), card.dataset.insight]));
+      } catch {}
+      card.remove();
+      if (next) {
+        $("[data-insight-dismiss]", next).focus();
+      } else {
+        insightSection.hidden = true;
+        $("[data-bill-tab][aria-selected=true]", root).focus();
+      }
+    });
+
+    txList.addEventListener("click", (e) => {
+      const toggle = e.target.closest("[data-tx-group]");
+      if (!toggle) return;
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.querySelector("span").textContent = open ? "Hide original payments" : "Show original payments";
+      $(`#${toggle.getAttribute("aria-controls")}`).hidden = !open;
+    });
+
     $$("[data-plan]", root).forEach((el) => {
       el.hidden = el.dataset.plan !== plan;
     });
     const planLink = $("[data-plan-link]", root);
+    planLink.hidden = PAYMENT_METHOD_SOURCE !== "prototype";
     planLink.innerHTML = plan === "bill"
       ? 'Previewing pay on bill. <a href="bills.html">Back to Direct Debit</a>'
       : 'This is the Direct Debit layout. <a href="bills.html?plan=bill">Preview pay on bill</a>';
@@ -1330,13 +1437,46 @@
       paintBills();
     });
 
-    function setFilterOpen(open) {
+    const filterItems = $$("[data-filter]", root);
+    filterItems.forEach((btn) => {
+      btn.tabIndex = -1;
+    });
+
+    function setFilterOpen(open, focusItem) {
       filterMenu.hidden = !open;
       filterBtn.setAttribute("aria-expanded", String(open));
+      if (open && focusItem) focusItem.focus();
     }
 
-    filterBtn.addEventListener("click", () => setFilterOpen(filterMenu.hidden));
-    $$("[data-filter]", root).forEach((btn) => {
+    const checkedFilter = () => filterItems.find((btn) => btn.getAttribute("aria-checked") === "true") || filterItems[0];
+
+    filterBtn.addEventListener("click", () => setFilterOpen(filterMenu.hidden, checkedFilter()));
+    filterBtn.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      setFilterOpen(true, e.key === "ArrowDown" ? filterItems[0] : filterItems[filterItems.length - 1]);
+    });
+    filterMenu.addEventListener("keydown", (e) => {
+      const index = filterItems.indexOf(document.activeElement);
+      if (e.key === "Tab") {
+        setFilterOpen(false);
+        return;
+      }
+      if ((e.key === "Enter" || e.key === " ") && index >= 0) {
+        e.preventDefault();
+        filterItems[index].click();
+        return;
+      }
+      let next;
+      if (e.key === "ArrowDown") next = (index + 1) % filterItems.length;
+      else if (e.key === "ArrowUp") next = (index - 1 + filterItems.length) % filterItems.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = filterItems.length - 1;
+      else return;
+      e.preventDefault();
+      filterItems[next].focus();
+    });
+    filterItems.forEach((btn) => {
       btn.addEventListener("click", () => {
         filter = btn.dataset.filter;
         txShown = pageSize;
@@ -1367,13 +1507,32 @@
       paintBills();
     });
 
-    const helpBtn = $("[data-bill-help]", root);
-    const helpNote = $("#bill-help");
-    helpBtn.addEventListener("click", () => {
-      const open = helpNote.hidden;
-      helpNote.hidden = !open;
-      helpBtn.setAttribute("aria-expanded", String(open));
-    });
+    const videoOpen = $("[data-bill-video-open]", root);
+    const videoDialog = $("[data-bill-video-dialog]");
+    const videoPlayer = $("[data-bill-video-player]");
+    if (videoOpen && videoDialog && videoPlayer) {
+      const showLength = () => {
+        const secs = Math.round(videoPlayer.duration);
+        if (!Number.isFinite(secs)) return;
+        $("[data-bill-video-length]", root).textContent = ` · ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+      };
+      if (videoPlayer.readyState >= HTMLMediaElement.HAVE_METADATA) showLength();
+      else videoPlayer.addEventListener("loadedmetadata", showLength, { once: true });
+      videoOpen.addEventListener("click", () => {
+        videoDialog.showModal();
+        videoPlayer.play().catch(() => {});
+      });
+      videoDialog.addEventListener("click", (e) => {
+        if (e.target === videoDialog || e.target.closest("[data-bill-video-close]")) videoDialog.close();
+      });
+      videoDialog.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") videoDialog.close();
+      });
+      videoDialog.addEventListener("close", () => {
+        videoPlayer.pause();
+        videoOpen.focus();
+      });
+    }
 
     root.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-file]");
@@ -1389,8 +1548,20 @@
       toast("Download started");
     });
 
-    paintTx();
-    paintBills();
+    statement
+      .getStatement()
+      .then((rows) => {
+        transactions = statement.toTransactions(rows);
+        bills = statement.toBills(rows);
+        paintSummary(rows);
+        paintInsights(rows);
+        paintTx();
+        paintBills();
+      })
+      .catch((error) => {
+        console.error(error);
+        toast("We couldn't load your account history. Please try again later.");
+      });
   }
 
   function initTariff() {
@@ -1700,6 +1871,15 @@
     $$("[data-out]", scope).forEach((el) => {
       if (el.dataset.out in data) el.textContent = data[el.dataset.out];
     });
+  }
+  function reminderEvent(iso) {
+    return {
+      start: iso.replace(/-/g, ""),
+      end: moveIso(moveAddDays(moveParse(iso), 1)).replace(/-/g, ""),
+      title: "Submit your final meter readings - Home Energy",
+      details:
+        "Today is your moving out date. Sign in to Home Energy and submit your final meter readings online. If possible, take clear photos of the readings for your records.",
+    };
   }
   function reviewReadingsHtml(readings) {
     const meters = MOVE_METERS.filter((m) => readings[m.id]);
@@ -2127,7 +2307,14 @@
       const long = d.date ? moveOrdinal(moveParse(d.date)) : "";
       if (view === "date") paintDate();
       if (view === "address") gateAddress();
-      if (view === "reminder") moveFill($('[data-view="reminder"]', root), { date: long });
+      if (view === "reminder") {
+        const box = $('[data-view="reminder"]', root);
+        const ev = reminderEvent(d.date);
+        moveFill(box, { date: long });
+        $("[data-mo-cal-google]", box).href =
+          `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}` +
+          `&dates=${ev.start}/${ev.end}&details=${encodeURIComponent(ev.details)}`;
+      }
       if (view === "readings") paintReadings();
       if (view === "edit") paintEdit();
       if (view === "review") {
@@ -3177,6 +3364,7 @@
         open: new Set(),
         amount: 0,
         day: null,
+        compare: false,
         failed: false,
         bankFailed: false,
         busy: false,
@@ -3340,6 +3528,115 @@
       $("[data-tj-sel-facts]", root).innerHTML = tariffFacts(t, "[date]");
       $("[data-tj-rates]", root).innerHTML = rateCards(t);
       $('[data-tj-submit="confirm"]', root).textContent = J().submit;
+      paintCompare();
+    }
+
+    const CMP_ICON = {
+      cost: '<svg class="icon" viewBox="0 0 18 18"><rect x="1.5" y="4" width="15" height="10.5" rx="2" /><path d="M1.5 7.5h15M5 11.5h3" /></svg>',
+      contract: '<svg class="icon" viewBox="0 0 18 18"><path d="M4 1.5h6.5L14 5v11.5H4z" /><path d="M10.5 1.5V5H14M6.5 9h5M6.5 12h5" /></svg>',
+      down: '<svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5" /></svg>',
+      up: '<svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" /></svg>',
+    };
+
+    function diffNote(cur, next, format) {
+      const gap = Math.round((next - cur) * 100) / 100;
+      if (!gap) return '<span class="tj-diff">No change</span>';
+      const cheaper = gap < 0;
+      return `<span class="tj-diff ${cheaper ? "is-cheaper" : "is-more"}">${cheaper ? CMP_ICON.down : CMP_ICON.up}${format(Math.abs(gap))} ${cheaper ? "less" : "more"}</span>`;
+    }
+
+    function compareVerdict(cur, curT, t) {
+      const yearGap = Math.round((t.month - curT.month) * 1200) / 100;
+      const monthGap = Math.abs(Math.round((t.month - curT.month) * 100) / 100);
+      if (!yearGap) return `<div class="tj-verdict"><b>Costs about the same as ${cur.name}<span class="tj-est" aria-hidden="true">*</span></b></div>`;
+      const cheaper = yearGap < 0;
+      return `
+        <div class="tj-verdict ${cheaper ? "is-cheaper" : "is-more"}">
+          <span class="tj-verdict-ico" aria-hidden="true">${cheaper ? CMP_ICON.down : CMP_ICON.up}</span>
+          <div>
+            <b>You’d pay about ${gbp(Math.abs(yearGap))} ${cheaper ? "less" : "more"} a year<span class="tj-est" aria-hidden="true">*</span></b>
+            <span>That’s ${gbp(monthGap)} a month ${cheaper ? "less" : "more"} than ${cur.name}.</span>
+          </div>
+        </div>`;
+    }
+
+    function compareTable(t) {
+      const cur = currentTariff();
+      const curT = cur.type === "Fixed" ? TARIFFS.curFixed : TARIFFS.cur;
+      const muted = (text) => `<span class="tj-cmp-none">${text}</span>`;
+      const row = (label, now, next, note) => `
+        <tr>
+          <th scope="row">${label}</th>
+          <td>${now}</td>
+          <td class="is-new">${next}${note ?? (now === next && !now.includes("[") ? '<span class="tj-diff">No change</span>' : "")}</td>
+        </tr>`;
+      const group = (label, icon, fill = false) => `
+        <tr class="tj-compare-group">
+          <th scope="colgroup" colspan="2"><span class="tj-cmp-ico${fill ? " is-fill" : ""}" aria-hidden="true">${icon}</span>${label}</th>
+          <td class="is-new"></td>
+        </tr>`;
+      const rates = ["elec", "gas"]
+        .filter((fuel) => curT.fuels.includes(fuel) || t.fuels.includes(fuel))
+        .map((fuel) => {
+          const curRows = curT.fuels.includes(fuel) ? rateRows(curT, fuel).map(([label]) => label) : [];
+          const newRows = t.fuels.includes(fuel) ? rateRows(t, fuel).map(([label]) => label) : [];
+          const labels = [
+            ["Standing charge", "per day"],
+            ["Day rate", "per kWh"],
+            ["Night rate", "per kWh"],
+            ["Unit rate", "per kWh"],
+          ].filter(([label]) => curRows.includes(label) || newRows.includes(label));
+          return `
+            <tbody>
+              ${group(fuel === "elec" ? "Electricity rates" : "Gas rates", FUEL_ICON[fuel], true)}
+              ${labels
+                .map(([label, unit]) => {
+                  const a = curRows.indexOf(label);
+                  const b = newRows.indexOf(label);
+                  const now = a < 0 ? muted("Not on this tariff") : pence(curT.rates[fuel][a]);
+                  const next = b < 0 ? muted("Not on this tariff") : pence(t.rates[fuel][b]);
+                  const note = a < 0 || b < 0 ? "" : diffNote(curT.rates[fuel][a], t.rates[fuel][b], pence);
+                  return row(`${label} <span class="tj-cmp-unit">${unit}</span>`, now, next, note);
+                })
+                .join("")}
+            </tbody>`;
+        })
+        .join("");
+      return `
+        ${compareVerdict(cur, curT, t)}
+        <table class="tj-compare-table">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col"><span class="tj-cmp-who">Your tariff now</span>${cur.name}</th>
+              <th scope="col" class="is-new"><span class="tj-cmp-who">Your new tariff</span>${t.name}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${group("Estimated cost", CMP_ICON.cost)}
+            ${row(`Monthly<span class="tj-est" aria-hidden="true">*</span>`, gbp(curT.month), gbp(t.month), diffNote(curT.month, t.month, gbp))}
+            ${row(`Yearly<span class="tj-est" aria-hidden="true">*</span>`, gbp(curT.month * 12), gbp(t.month * 12), diffNote(curT.month * 12, t.month * 12, gbp))}
+          </tbody>
+          <tbody>
+            ${group("Contract", CMP_ICON.contract)}
+            ${row("Contract type", cur.type, t.kind === "Smart" ? "Fixed" : t.kind)}
+            ${row("End date", curT.end, t.end)}
+            ${row("Exit fees", curT.exit || "No exit fees", t.exit || "No exit fees")}
+            ${row("Payment method", cur.pay, "Direct Debit")}
+          </tbody>
+          ${rates}
+        </table>`;
+    }
+
+    function paintCompare() {
+      const section = $(`[data-tj-view="${state.view}"]`, root);
+      const toggle = $("[data-tj-compare-toggle]", section);
+      if (!toggle) return;
+      const on = state.compare;
+      toggle.setAttribute("aria-checked", String(on));
+      $("[data-tj-compare-panel]", section).hidden = !on;
+      $$("[data-tj-sel-facts], [data-tj-rates-section]", section).forEach((el) => (el.hidden = on));
+      if (on) $("[data-tj-compare-table]", section).innerHTML = compareTable(sel());
     }
 
     function paintBank() {
@@ -3383,6 +3680,7 @@
           </div>`
         )
         .join("");
+      paintCompare();
     }
 
     function paintOutcome(view) {
@@ -3675,6 +3973,11 @@
       }
       if (e.target.closest("[data-tj-details]")) {
         openDrawer();
+        return;
+      }
+      if (e.target.closest("[data-tj-compare-toggle]")) {
+        state.compare = !state.compare;
+        paintCompare();
         return;
       }
       const toggle = e.target.closest("[data-tj-toggle]");

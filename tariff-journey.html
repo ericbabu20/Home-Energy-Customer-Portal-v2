@@ -8,7 +8,7 @@
     <title>Change your tariff · Home Energy</title>
     <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/styles.css?v=131" />
+    <link rel="stylesheet" href="css/styles.css?v=143" />
     <script src="js/theme.js?v=10"></script>
   </head>
   <body>
@@ -246,15 +246,29 @@
               <p class="tj-summary-sub"><span data-out="sel-kind"></span> · Electricity and gas</p>
             </div>
             <div class="tj-price">
-              <span><b data-out="sel-month"></b> /month</span>
-              <span><span data-out="sel-year"></span> a year</span>
+              <span><b data-out="sel-month"></b> /month<span class="tj-est" aria-hidden="true">*</span><span class="sr-only"> (estimate)</span></span>
+              <span><span data-out="sel-year"></span> a year<span class="tj-est" aria-hidden="true">*</span><span class="sr-only"> (estimate)</span></span>
               <span class="tj-moved-note" data-tj-moved-note hidden>Updated · £142 a year cheaper than [standard variable tariff name]</span>
             </div>
           </section>
 
+          <div class="tj-compare-bar">
+            <span class="tj-compare-copy">
+              <b id="tj-compare-label">Compare with your current tariff</b>
+              <span id="tj-compare-desc">See costs, contract terms and rates side by side.</span>
+            </span>
+            <button type="button" class="acct-switch" role="switch" aria-checked="false" aria-labelledby="tj-compare-label" aria-describedby="tj-compare-desc" aria-controls="tj-compare-panel" data-tj-compare-toggle><span></span></button>
+          </div>
+
+          <section class="tj-compare-panel" id="tj-compare-panel" data-tj-compare-panel hidden aria-labelledby="tj-compare-title">
+            <h2 id="tj-compare-title" class="sr-only">Your current tariff and your new tariff compared</h2>
+            <div class="tj-compare-scroll" data-tj-compare-table></div>
+            <p class="vat-note"><span aria-hidden="true">* </span>Costs are estimates based on your usage. All rates include VAT: 5% on gas and 0% on electricity.</p>
+          </section>
+
           <dl class="tj-facts is-cards" data-tj-sel-facts></dl>
 
-          <section class="tariff-section" aria-labelledby="tj-rates-title">
+          <section class="tariff-section" aria-labelledby="tj-rates-title" data-tj-rates-section>
             <div class="tariff-section-head">
               <h2 id="tj-rates-title">Tariff rates</h2>
             </div>
@@ -269,7 +283,7 @@
 
           <div class="notice is-info">
             <span class="notice-ico" aria-hidden="true">i</span>
-            <div><span>Your actual cost may be higher or lower depending on how much energy you use. If your usage changes, we’ll update your annual cost and monthly Direct Debit to match.</span></div>
+            <div><span><span aria-hidden="true">* </span>Prices shown are estimates. Your actual cost may be higher or lower depending on how much energy you use. If your usage changes, we’ll update your annual cost and monthly Direct Debit to match.</span></div>
           </div>
 
           <div class="notice is-plain" data-tj-renewal-only hidden>
@@ -403,6 +417,20 @@
           <section class="book-card" aria-labelledby="tj-review-title">
             <h2 id="tj-review-title">Review your changes</h2>
             <dl class="tj-review" data-tj-review></dl>
+          </section>
+
+          <div class="tj-compare-bar">
+            <span class="tj-compare-copy">
+              <b id="tj-compare-label-review">Compare with your current tariff</b>
+              <span id="tj-compare-desc-review">See costs, contract terms and rates side by side.</span>
+            </span>
+            <button type="button" class="acct-switch" role="switch" aria-checked="false" aria-labelledby="tj-compare-label-review" aria-describedby="tj-compare-desc-review" aria-controls="tj-compare-panel-review" data-tj-compare-toggle><span></span></button>
+          </div>
+
+          <section class="tj-compare-panel" id="tj-compare-panel-review" data-tj-compare-panel hidden aria-labelledby="tj-compare-title-review">
+            <h2 id="tj-compare-title-review" class="sr-only">Your current tariff and your new tariff compared</h2>
+            <div class="tj-compare-scroll" data-tj-compare-table></div>
+            <p class="vat-note"><span aria-hidden="true">* </span>Costs are estimates based on your usage. All rates include VAT: 5% on gas and 0% on electricity.</p>
           </section>
 
           <div class="notice is-info" data-tj-paper>
@@ -615,6 +643,6 @@
     </div>
 
     <div class="toast" role="status" aria-live="polite" data-toast></div>
-    <script src="js/app.js?v=84"></script>
+    <script src="js/app.js?v=99"></script>
   </body>
 </html>

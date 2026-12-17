@@ -8,7 +8,7 @@
     <title>Bills and payments &middot; Home Energy</title>
     <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/styles.css?v=131" />
+    <link rel="stylesheet" href="css/styles.css?v=143" />
     <script src="js/theme.js?v=10"></script>
   </head>
   <body>
@@ -148,7 +148,7 @@
               Direct Debit active
             </span>
             <p class="pay-kicker">Account balance</p>
-            <p class="pay-amount">£422.58 <span>in debit</span></p>
+            <p class="pay-amount" data-pay-balance></p>
             <p class="pay-note">You are all set. Your payments are handled automatically.</p>
           </div>
           <div class="pay-details">
@@ -182,7 +182,7 @@
               Paying on bill
             </span>
             <p class="pay-kicker">Account balance</p>
-            <p class="pay-amount">£422.58 <span>in debit</span></p>
+            <p class="pay-amount" data-pay-balance></p>
             <div class="pay-promo">
               <strong>Switch to Direct Debit</strong>
               <p>Never worry about payments again. We’ll handle everything automatically.</p>
@@ -196,14 +196,14 @@
                   <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3.5v3M16 3.5v3M4 10h16" /></svg>
                 </span>
                 <p>Last payment date</p>
-                <strong><time datetime="2025-06-11">11th June 2025</time></strong>
+                <strong><time data-last-pay-date></time></strong>
               </div>
               <div>
                 <span class="fact-icon" aria-hidden="true">
                   <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M3 10h18M7 15h4" /></svg>
                 </span>
                 <p>Amount</p>
-                <strong>£40.16</strong>
+                <strong data-last-pay-amount></strong>
               </div>
             </div>
             <div class="pay-actions">
@@ -215,6 +215,11 @@
 
         <p class="plan-demo" data-plan-link></p>
 
+        <section class="bill-insights" aria-labelledby="bill-insights-title" data-insights hidden>
+          <h2 id="bill-insights-title" class="bill-insights-title" tabindex="-1">Your energy spend</h2>
+          <div class="bill-insights-list" aria-live="polite" data-insight-list></div>
+        </section>
+
         <div class="fuel fuel-toggle" role="tablist" aria-label="Bills and payments">
           <button type="button" role="tab" id="tab-history" data-bill-tab="history" aria-controls="panel-history" aria-selected="true">Account history</button>
           <button type="button" role="tab" id="tab-bills" data-bill-tab="bills" aria-controls="panel-bills" aria-selected="false" tabindex="-1">Bills</button>
@@ -222,7 +227,7 @@
 
         <section id="panel-history" class="bill-panel" role="tabpanel" aria-labelledby="tab-history" data-bill-panel="history">
           <div class="bill-tools">
-            <p data-tx-count aria-live="polite">Showing 10 of 15 transactions</p>
+            <p data-tx-count aria-live="polite"></p>
             <div class="bill-tool-actions">
               <button type="button" class="tool-btn" data-sort aria-pressed="false">Newest first</button>
               <div class="filter-wrap">
@@ -252,19 +257,22 @@
 
         <section id="panel-bills" class="bill-panel" role="tabpanel" aria-labelledby="tab-bills" data-bill-panel="bills" hidden>
           <div class="bill-tools">
-            <p data-bill-count aria-live="polite">Showing 10 of 15 bills</p>
+            <p data-bill-count aria-live="polite"></p>
             <div class="bill-tool-actions">
               <button type="button" class="tool-btn" data-bill-sort aria-pressed="false">Newest first</button>
             </div>
           </div>
-          <button type="button" class="help-row" data-bill-help aria-expanded="false" aria-controls="bill-help">
-            <span class="help-mark" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" /><path d="M8 7.2V11.2M8 5h.01" /></svg>
+          <button type="button" class="bill-video" data-bill-video-open aria-haspopup="dialog">
+            <span class="bill-video-thumb" aria-hidden="true">
+              <img src="assets/video/understanding-your-bill-thumb.jpg" alt="" width="384" height="216" loading="lazy" decoding="async">
+              <span class="bill-video-play"><svg class="icon" viewBox="0 0 16 16"><path d="M5.5 3.8v8.4L12.2 8z" /></svg></span>
             </span>
-            Need help understanding your bill?
-            <svg class="icon chev" viewBox="0 0 14 14" aria-hidden="true"><polyline points="2,5 7,10 12,5" /></svg>
+            <span class="bill-video-text">
+              <b>Need help understanding your bill?</b>
+              <small>Watch this short video<span data-bill-video-length></span></small>
+            </span>
+            <svg class="icon chev-r" viewBox="0 0 7 12" aria-hidden="true"><polyline points="1,1 6,6 1,11" /></svg>
           </button>
-          <p id="bill-help" class="help-note" hidden>The total is electricity plus gas for that period. Use the invoice number if you contact us about a bill. Download gives you a text copy of the figures in this demo.</p>
           <div class="bill-list" data-bill-list></div>
           <button type="button" class="load-more" data-bill-more>
             Load more
@@ -392,7 +400,22 @@
       </div>
     </div>
 
+    <dialog class="tou-dialog bill-video-dialog" data-bill-video-dialog aria-labelledby="bill-video-title">
+      <div class="tou-dialog-inner">
+        <h2 id="bill-video-title">Understanding your bill</h2>
+        <button type="button" class="tou-dialog-close" data-bill-video-close aria-label="Close video">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
+        </button>
+        <video class="bill-video-player" src="assets/video/understanding-your-bill.mp4" poster="assets/video/understanding-your-bill-poster.jpg" controls playsinline preload="metadata" data-bill-video-player>
+          <a href="assets/video/understanding-your-bill.mp4">Download the video</a>
+        </video>
+        <p class="tou-dialog-copy">A short guide to reading your Home Energy bill. Captions are included.</p>
+      </div>
+    </dialog>
+
     <div class="toast" role="status" aria-live="polite" data-toast></div>
-    <script src="js/app.js?v=84"></script>
+    <script src="js/bills-insights.js?v=1"></script>
+    <script src="js/bills-data.js?v=1"></script>
+    <script src="js/app.js?v=99"></script>
   </body>
 </html>
